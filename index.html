@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RAVEN-WA | Regional Advanced Vertiport Ecosystem Network</title>
+  <meta name="description" content="RAVEN-WA is a Washington nonprofit in formation helping airports, communities and public agencies prepare for eVTOL aircraft and vertiport integration.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#071c24">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:title" content="RAVEN-WA | Regional Advanced Vertiport Ecosystem Network">
+  <meta property="og:description" content="Helping Washington communities prepare for vertiports and advanced air mobility.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/raven-wa-logo.png">
+  <style>
+    :root {
+      --tide: #07252e;
+      --deep: #0b3340;
+      --harbor: #144554;
+      --pine: #16382c;
+      --evergreen: #245c43;
+      --moss: #3c7a55;
+      --foam: #e7efe9;
+      --mist: #f1f5f2;
+      --sand: #f6f1e7;
+      --paper: #fbf8f2;
+      --cedar: #c9a36a;
+      --cedar-deep: #8d6733;
+      --ink: #132226;
+      --muted: #4d615f;
+      --line: rgba(201, 163, 106, 0.38);
+      --display: "Fraunces", "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+      --sans: "Source Sans 3", "Source Sans Pro", "Instrument Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --shadow: 0 18px 40px rgba(7, 37, 46, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.6;
+      background: var(--paper);
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: var(--evergreen); }
+    a:hover { color: var(--cedar-deep); }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--cedar);
+      color: var(--tide);
+      padding: 0.6rem 1rem;
+      z-index: 20;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* Shared SVG sprite stays out of flow */
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    header.nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.1rem 6vw 0.6rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--foam);
+    }
+    .brand .mark {
+      width: 50px;
+      height: 50px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.16em;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: rgba(231, 239, 233, 0.78);
+      margin-top: 0.15rem;
+    }
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+    nav.links a {
+      color: var(--foam);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    nav.links a:hover { color: var(--cedar); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: var(--sans);
+      font-weight: 650;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      border-radius: 999px;
+      padding: 0.75rem 1.25rem;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-cedar {
+      background: var(--cedar);
+      color: var(--tide);
+    }
+    .btn-cedar:hover { background: #d8b57c; color: var(--tide); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--foam);
+      box-shadow: inset 0 0 0 1.5px rgba(231, 239, 233, 0.55);
+    }
+    .btn-ghost:hover { color: var(--tide); background: var(--foam); }
+    .btn-solid {
+      background: var(--evergreen);
+      color: var(--foam);
+    }
+    .btn-solid:hover { background: #1d4b36; color: var(--foam); }
+    .btn-outline {
+      background: transparent;
+      color: var(--evergreen);
+      box-shadow: inset 0 0 0 1.5px var(--evergreen);
+    }
+    .btn-outline:hover { background: var(--evergreen); color: var(--foam); }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #071c24 0%, #0b3340 58%, #173e40 78%, #1a4a3c 100%);
+      color: var(--foam);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 8.5rem 6vw 0.4rem;
+      max-width: 52rem;
+      flex: 0 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cedar);
+      margin: 0 0 1rem;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(2.15rem, 4.6vw, 3.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.2rem;
+      color: #f7f3ea;
+      font-optical-sizing: auto;
+    }
+    .hero-lead {
+      font-size: 1.15rem;
+      max-width: 38rem;
+      color: #eef4ef;
+      margin: 0 0 1.8rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-art {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 260px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-art svg { width: 100%; height: 100%; min-height: 260px; }
+
+    main section { padding: 5.25rem 6vw; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cedar-deep);
+      margin: 0 0 0.7rem;
+    }
+    h2 {
+      font-family: var(--display);
+      font-weight: 550;
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+      color: var(--tide);
+    }
+    h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.4rem;
+      line-height: 1.25;
+      margin: 0 0 0.55rem;
+      color: var(--tide);
+    }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .aam {
+      background: var(--sand);
+    }
+    .aam-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .aam-body { font-size: 1.08rem; color: #2a3b3a; max-width: 38rem; }
+    .aam-note {
+      margin-top: 1.5rem;
+      padding: 1.1rem 1.2rem;
+      border-left: 3px solid var(--cedar);
+      background: rgba(255,255,255,0.55);
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .why { background: var(--mist); }
+    .why .intro { max-width: 40rem; margin-bottom: 2.4rem; color: #2a3b3a; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.35rem 1.3rem 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(18, 50, 48, 0.06);
+      min-height: 100%;
+    }
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--foam);
+      color: var(--evergreen);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .icon svg { width: 26px; height: 26px; }
+    .card p { color: #3c504c; font-size: 0.98rem; }
+
+    .policy {
+      background:
+        radial-gradient(1200px 400px at 10% -10%, rgba(201,163,106,0.14), transparent 50%),
+        linear-gradient(180deg, var(--deep), #0a2a32 60%, #12362f);
+      color: var(--foam);
+    }
+    .policy .section-kicker { color: var(--cedar); }
+    .policy h2, .policy h3 { color: #f7f3ea; }
+    .policy .intro { max-width: 40rem; margin-bottom: 2.3rem; color: rgba(231,239,233,0.86); }
+    .agenda {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem 1.5rem;
+    }
+    .agenda-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem;
+      padding: 1.15rem 1.2rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,163,106,0.22);
+      border-radius: 16px;
+    }
+    .num {
+      font-family: var(--display);
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: var(--cedar);
+      line-height: 1;
+      width: 1.6rem;
+    }
+    .agenda-item p { color: rgba(231,239,233,0.82); font-size: 0.98rem; }
+
+    .involved { background: var(--paper); }
+    .involved .intro { max-width: 40rem; margin-bottom: 2.3rem; color: #2a3b3a; }
+    .involve-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr 0.9fr;
+      gap: 1.15rem;
+    }
+    .panel {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.4rem 1.6rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(18, 50, 48, 0.06);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100%;
+    }
+    .panel p { color: #3c504c; }
+    .panel form, .panel .actions { padding-top: 1.1rem; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    input[type="email"], input[type="text"] {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid #c9d4cf;
+      border-radius: 10px;
+      background: var(--mist);
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    input:focus {
+      outline: 2px solid var(--evergreen);
+      outline-offset: 1px;
+      background: #fff;
+    }
+    .legal-note {
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      background: var(--tide);
+      color: rgba(231,239,233,0.86);
+      padding: 2.6rem 6vw 2.2rem;
+    }
+    .foot {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .foot-brand { display: flex; gap: 0.85rem; align-items: flex-start; max-width: 42rem; }
+    .foot-brand .mark { width: 42px; height: 42px; flex: none; }
+    .foot strong {
+      display: block;
+      color: #f7f3ea;
+      font-family: var(--display);
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .status {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(231,239,233,0.86);
+    }
+    .foot-meta {
+      font-size: 0.88rem;
+      color: rgba(231,239,233,0.62);
+      text-align: right;
+    }
+
+    @media (max-width: 980px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+      .aam-grid, .involve-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .agenda { grid-template-columns: 1fr; }
+      .hero-copy { max-width: 40rem; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 17px; }
+      header.nav {
+        position: relative;
+        flex-wrap: wrap;
+        background: var(--tide);
+        padding: 0.85rem 5vw 0.85rem;
+        gap: 0.7rem;
+      }
+      header.nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+      .brand { grid-column: 1; grid-row: 1; }
+      .nav-cta { grid-column: 2; grid-row: 1; padding: 0.5rem 0.9rem; }
+      nav.links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.7rem 1rem;
+      }
+      main section { padding: 3.6rem 5vw; }
+      .cards { grid-template-columns: 1fr; }
+      .hero { min-height: 0; }
+      .hero-copy { padding: 1.8rem 5vw 0.2rem; }
+      .hero-art { min-height: 300px; }
+      .hero-art svg { min-height: 300px; }
+      .foot, .foot-meta { text-align: left; }
+    }
+
+    /* Fit the hero in one viewport so the road sits in the first screen. */
+    .hero {
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .hero-copy {
+      padding: 7rem 6vw 0.15rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.05rem, 4.2vw, 3.2rem);
+      margin: 0 0 1rem;
+    }
+    .hero-art {
+      flex: 1 1 0%;
+      min-height: 0;
+    }
+    .hero-art svg {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .scene canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    main, footer { position: relative; z-index: 1; }
+
+    body.js-scene {
+      background: #071c24;
+    }
+    body.js-scene .hero {
+      background: transparent;
+    }
+    body.js-scene .hero-art {
+      visibility: hidden;
+    }
+    body.js-scene .aam,
+    body.js-scene .why,
+    body.js-scene .involved,
+    body.js-scene .policy {
+      background: transparent;
+    }
+    body.js-scene .wrap {
+      padding: 3rem 3.2rem;
+      border-radius: 28px;
+      background: rgba(251, 248, 242, 0.93);
+      box-shadow: 0 18px 40px rgba(7, 37, 46, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    body.js-scene .policy .wrap {
+      background: rgba(8, 32, 38, 0.9);
+    }
+    body.js-scene main section {
+      padding-top: 7.25rem;
+      padding-bottom: 7.25rem;
+    }
+
+    .destination {
+      position: relative;
+      z-index: 1;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 8vw;
+      background: transparent;
+    }
+    .destination-line {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(2.3rem, 6.2vw, 4.7rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      text-align: center;
+      color: #f7f3ea;
+      max-width: 14ch;
+      margin: 0;
+      text-shadow: 0 2px 28px rgba(7, 28, 36, 0.62), 0 0 40px rgba(7, 28, 36, 0.35);
+    }
+    body.js-scene .destination-line {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 980px) {
+      body.js-scene .wrap { padding: 2.2rem 1.8rem; }
+    }
+    @media (max-width: 680px) {
+      .hero {
+        height: calc(100dvh - 6.8rem);
+        min-height: 0;
+        overflow: hidden;
+      }
+      .hero-copy { padding: 1.4rem 5vw 0.15rem; }
+      .hero-art, .hero-art svg { min-height: 0; }
+      body.js-scene .wrap {
+        padding: 1.6rem 1.25rem;
+        border-radius: 20px;
+      }
+      body.js-scene main section {
+        padding-top: 4.4rem;
+        padding-bottom: 4.4rem;
+      }
+      .destination { min-height: 80vh; padding: 4rem 5vw; }
+    }
+
+    /* RAVEN-WA additions */
+    .concept-banner {
+      flex: 1 0 100%;
+      margin: 0 -6vw 0.85rem;
+      background: var(--cedar);
+      color: var(--tide);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+    }
+    header.nav { flex-wrap: wrap; }
+    .hero-copy { padding-top: 8.2rem; }
+    .foot .concept-note {
+      margin-top: 0.7rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--cedar);
+    }
+    .brand .mark { width: 48px; height: 48px; border-radius: 50%; }
+    .brand-name { letter-spacing: 0.1em; }
+    .cards.three { grid-template-columns: repeat(3, 1fr); }
+    .mission-logo {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      margin: 0.5rem 0 0;
+    }
+    .mission-list { margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .mission-list li {
+      position: relative;
+      padding: 0.55rem 0 0.55rem 1.9rem;
+      border-top: 1px solid var(--line);
+      color: #2a3b3a;
+    }
+    .mission-list li:first-child { border-top: 0; }
+    .mission-list li::before {
+      content: "";
+      position: absolute;
+      left: 0.2rem;
+      top: 1.05rem;
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 50%;
+      border: 2.5px solid #1a7f7a;
+    }
+    .serve .intro, .wa .intro, .lead .intro { max-width: 42rem; margin-bottom: 2.2rem; color: #2a3b3a; }
+    .person .role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cedar-deep);
+      margin: 0 0 0.35rem;
+    }
+    .person h3 { margin-bottom: 0.4rem; }
+    .person .open { color: var(--muted); font-style: italic; font-weight: 500; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--foam);
+      color: var(--evergreen);
+      margin-bottom: 0.7rem;
+    }
+    .tag.open-tag { background: #f3e7d0; color: var(--cedar-deep); }
+    .gov-note {
+      margin-top: 1.6rem;
+      padding: 1rem 1.2rem;
+      border-left: 3px solid var(--cedar);
+      background: rgba(255,255,255,0.6);
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+    .involve-grid.two { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+    .ways { display: grid; gap: 0.9rem; }
+    .way {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(18, 50, 48, 0.08);
+    }
+    .way h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .way p { font-size: 0.98rem; color: #3c504c; }
+    select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid #c9d4cf;
+      border-radius: 10px;
+      background: var(--mist);
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    textarea { min-height: 7rem; resize: vertical; }
+    select:focus, textarea:focus { outline: 2px solid var(--evergreen); outline-offset: 1px; background: #fff; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.9rem; }
+    .form-status { font-size: 0.92rem; color: var(--evergreen); margin-top: 0.6rem; min-height: 1.2em; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .contact-mail {
+      font-family: var(--display);
+      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+      word-break: break-all;
+    }
+    .foot-brand .mark { width: 44px; height: 44px; border-radius: 50%; }
+    .status + .status { margin-top: 0.6rem; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.8rem; justify-content: flex-end; }
+    .foot-links a { color: rgba(231,239,233,0.86); font-size: 0.9rem; }
+    body.js-scene main section { background: transparent; }
+
+    @media (max-width: 980px) {
+      .cards.three { grid-template-columns: 1fr 1fr; }
+      .involve-grid.two, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .concept-banner { margin: 0 -5vw 0.7rem; }
+      header.nav { padding-top: 0; }
+      .cards.three { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      nav.links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.15rem;
+      }
+      nav.links::-webkit-scrollbar { display: none; }
+      nav.links { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 2rem; }
+      nav.links a { white-space: nowrap; font-size: 0.92rem; }
+      .mission-logo { max-width: 240px; margin: 0 auto; }
+      .foot-links { justify-content: flex-start; }
+      .hero h1 { font-size: 1.95rem; }
+      .hero-lead { font-size: 1.02rem; margin-bottom: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="scene" aria-hidden="true">
+    <canvas id="scene-canvas"></canvas>
+  </div>
+
+  <header class="nav">
+    <p class="concept-banner">Concept preview, not yet launched</p>
+    <a class="brand" href="#top" aria-label="RAVEN-WA home">
+      <img class="mark" src="assets/raven-badge.webp" width="48" height="48" alt="">
+      <span class="brand-text">
+        <span class="brand-name">RAVEN-WA</span>
+        <span class="brand-sub">Regional Advanced Vertiport Ecosystem Network</span>
+      </span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#mission">Mission</a>
+      <a href="#work">What we do</a>
+      <a href="#serve">Who we serve</a>
+      <a href="#washington">Why Washington</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-cedar nav-cta" href="#involved">Get involved</a>
+  </header>
+
+  <div id="top" class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Washington nonprofit in formation</p>
+      <h1>Getting Washington ready for vertiports and advanced air mobility.</h1>
+      <p class="hero-lead">RAVEN-WA helps airports, communities and public agencies prepare for eVTOL aircraft and vertiport integration, and works with public officials to plan and fund that readiness.</p>
+      <div class="hero-actions">
+        <a class="btn btn-cedar" href="#involved">Get involved</a>
+        <a class="btn btn-ghost" href="#work">What we do</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b3340" stop-opacity="0"/>
+            <stop offset="0.18" stop-color="#24586a"/>
+            <stop offset="0.5" stop-color="#8eaeaa"/>
+            <stop offset="0.78" stop-color="#e4d2a8"/>
+            <stop offset="1" stop-color="#f0e2bc"/>
+          </linearGradient>
+          <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c5a62"/>
+            <stop offset="0.45" stop-color="#13464c"/>
+            <stop offset="1" stop-color="#0d3234"/>
+          </linearGradient>
+          <linearGradient id="roadGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0" stop-color="#d8c7a8"/>
+            <stop offset="1" stop-color="#6f6253"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="620" fill="url(#skyGrad)"/>
+        <circle cx="720" cy="262" r="28" fill="#f7e7b5"/>
+        <path d="M0 330h1440v290H0z" fill="url(#waterGrad)"/>
+        <path d="M-20 510 C 60 468, 130 450, 200 488 C 260 520, 310 560, 400 528 C 470 502, 530 460, 620 500 C 680 526, 705 560, 720 572 C 735 560, 760 526, 820 500 C 910 460, 970 502, 1040 528 C 1130 560, 1180 520, 1240 488 C 1310 450, 1380 468, 1460 510 L 1460 620 L -20 620 Z" fill="#163828"/>
+        <polygon points="720,338 560,620 880,620" fill="url(#roadGrad)"/>
+      </svg>
+    </div>
+  </div>
+
+  <main id="content">
+    <section class="aam" id="mission">
+      <div class="wrap aam-grid">
+        <div>
+          <p class="section-kicker">Our mission</p>
+          <h2>Preparing the places people already rely on</h2>
+          <img class="mission-logo" src="assets/raven-wa-logo.webp" width="900" height="800" alt="RAVEN-WA logo: a raven in flight above a vertiport landing pad, with the words Regional Advanced Vertiport Ecosystem Network" loading="lazy" decoding="async">
+        </div>
+        <div class="aam-body">
+          <p>Electric vertical takeoff and landing aircraft, often called eVTOLs, are being designed to carry people, patients and cargo over short regional trips. Before they can serve Washington well, the airports, cities and agencies that will host them need time, information and resources to plan.</p>
+          <p>RAVEN-WA exists to help them get ready. Our work has three parts:</p>
+          <ul class="mission-list">
+            <li><strong>Advise and support</strong> existing airports, cities, counties, EMS providers and agencies as they prepare for eVTOL and vertiport integration.</li>
+            <li><strong>Educate public officials</strong> and encourage them to create committees and dedicate funding for vertiport readiness projects.</li>
+            <li><strong>Raise grants and donations</strong> so this help can reach communities of every size, not only those with large planning budgets.</li>
+          </ul>
+          <div class="aam-note">RAVEN-WA does not build, own or operate vertiports or aircraft. We are a public-benefit voice for preparation.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy" id="work">
+      <div class="wrap">
+        <p class="section-kicker">What we do</p>
+        <h2>Four ways we help Washington prepare</h2>
+        <p class="intro">Our programs focus on practical readiness: the questions, plans and public decisions that need to happen before new aircraft can serve a community.</p>
+        <div class="agenda">
+          <article class="agenda-item">
+            <div class="num" aria-hidden="true">1</div>
+            <div>
+              <h3>Airport readiness guidance</h3>
+              <p>Plain-language guidance and workshops that help airport sponsors and local governments understand vertiport planning factors, from space and access to power, safety and neighbors.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="num" aria-hidden="true">2</div>
+            <div>
+              <h3>Public education</h3>
+              <p>Briefings, explainers and community sessions so residents and officials can weigh benefits, noise, safety and costs with accurate information.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="num" aria-hidden="true">3</div>
+            <div>
+              <h3>Policy and funding advocacy</h3>
+              <p>Encouraging state and local leaders to form advanced air mobility committees and to set aside planning and infrastructure funds for vertiport readiness.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="num" aria-hidden="true">4</div>
+            <div>
+              <h3>Research and resources</h3>
+              <p>Gathering public guidance, best practices and lessons from other states into open resources that any Washington community can use.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why serve" id="serve">
+      <div class="wrap">
+        <p class="section-kicker">Who we serve</p>
+        <h2>Partners in public readiness</h2>
+        <p class="intro">We work alongside the public bodies and community members who will decide where and how advanced air mobility fits in Washington.</p>
+        <div class="cards three">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="18" rx="12" ry="7"/><path d="M12 14v8M20 14v8M12 18h8"/></svg>
+            </div>
+            <h3>Airports and port districts</h3>
+            <p>Airport managers, commissions and sponsors planning for new aircraft types alongside existing users.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26V12l6-4 6 4v14M17 26V8h10v18M3 26h26"/><path d="M9 16h4M9 20h4M20 12h4M20 16h4M20 20h4"/></svg>
+            </div>
+            <h3>Cities and counties</h3>
+            <p>Planners, councils and commissioners updating land use, zoning and transportation plans.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v14M9 16h14"/></svg>
+            </div>
+            <h3>EMS, fire and hospitals</h3>
+            <p>Emergency and medical leaders exploring how faster air links could support patients and response.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l12-6 12 6M6 12v12M12 12v12M20 12v12M26 12v12M3 26h26"/></svg>
+            </div>
+            <h3>State agencies and legislators</h3>
+            <p>Officials shaping statewide aviation, transportation and budget decisions.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24c3-2 5-2 8 0s5 2 8 0 5-2 8 0"/><path d="M7 20l4-6 4 6z" fill="currentColor" stroke="none"/><path d="M18 21l5-8 5 8z" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>Tribal and rural governments</h3>
+            <p>Communities where long surface trips make access to care and services harder.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="3"/><circle cx="21" cy="11" r="3"/><path d="M4 24c1-4 4-6 7-6s6 2 7 6"/><path d="M17 24c.5-3 2.5-5 5-5 3 0 5 2 6 5"/></svg>
+            </div>
+            <h3>Residents and educators</h3>
+            <p>Neighbors, students and training programs who want a clear, honest picture of what may be coming.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why wa" id="washington">
+      <div class="wrap">
+        <p class="section-kicker">Why Washington</p>
+        <h2>A state built for this conversation</h2>
+        <p class="intro">Washington combines deep aviation roots with geography that makes short regional flights worth studying. Preparation done well here can serve communities across the state.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l11-2 6-9h3l-3 9 8-1 2-3h2l-1 5 1 5h-2l-2-3-8-1 3 9h-3l-6-9-11-2z"/></svg>
+            </div>
+            <h3>Aviation heritage</h3>
+            <p>A skilled aerospace workforce and a strong network of public-use airports give the state a head start.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24l8-12 5 7 4-5 9 10z"/><path d="M3 28c4-2 8-2 13 0s9 2 13 0"/></svg>
+            </div>
+            <h3>Water and mountains</h3>
+            <p>Islands, Puget Sound, the Cascades and long rural highways make some trips slow by road and ferry.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3L8 18h8l-2 11 10-15h-8z"/></svg>
+            </div>
+            <h3>Clean energy</h3>
+            <p>Electric aircraft fit a state focused on cleaner transportation, if power and charging are planned early.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="20" rx="2"/><path d="M5 12h22M11 4v4M21 4v4M10 17h4M10 21h8"/></svg>
+            </div>
+            <h3>Time to plan</h3>
+            <p>Planning conversations are starting now. Communities that prepare early get a stronger say in how this unfolds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why lead" id="leadership">
+      <div class="wrap">
+        <p class="section-kicker">Leadership</p>
+        <h2>Founding board and staff</h2>
+        <p class="intro">RAVEN-WA is being organized with a five-seat board. A majority of seats are reserved for independent directors from the airport, emergency services and finance communities.</p>
+        <div class="cards three">
+          <article class="card person">
+            <span class="tag">Board</span>
+            <p class="role">Chair</p>
+            <h3>Eli Olson</h3>
+            <p>Founder. Leads the board and guides RAVEN-WA's mission and partnerships with public agencies.</p>
+          </article>
+          <article class="card person">
+            <span class="tag">Board</span>
+            <p class="role">Secretary</p>
+            <h3>Rob McAllister</h3>
+            <p>Keeps the organization's records, minutes and governing documents.</p>
+          </article>
+          <article class="card person">
+            <span class="tag">Staff</span>
+            <p class="role">Executive Director</p>
+            <h3>Krystel</h3>
+            <p>Leads day-to-day work: outreach to airports and officials, programs and fundraising.</p>
+          </article>
+          <article class="card person">
+            <span class="tag open-tag">Independent seat</span>
+            <p class="role">Treasurer</p>
+            <h3 class="open">Being recruited</h3>
+            <p>Oversees finances, budgets and reporting. Nonprofit finance experience welcome.</p>
+          </article>
+          <article class="card person">
+            <span class="tag open-tag">Independent seat</span>
+            <p class="role">Airport director</p>
+            <h3 class="open">Being recruited</h3>
+            <p>An airport manager, commissioner or sponsor representative.</p>
+          </article>
+          <article class="card person">
+            <span class="tag open-tag">Independent seat</span>
+            <p class="role">EMS director</p>
+            <h3 class="open">Being recruited</h3>
+            <p>A leader from fire, EMS or medical flight services.</p>
+          </article>
+        </div>
+        <div class="gov-note">RAVEN-WA will adopt a conflict-of-interest policy. Directors with business interests in advanced air mobility step out of any related decision. Interested in a board seat? <a href="#involved">Let us know.</a></div>
+      </div>
+    </section>
+
+    <section class="involved" id="involved">
+      <div class="wrap">
+        <p class="section-kicker">Get involved</p>
+        <h2>Help Washington get ready</h2>
+        <p class="intro">RAVEN-WA is just getting started, and early supporters help shape the work. Tell us how you would like to take part.</p>
+        <div class="involve-grid two">
+          <div class="ways">
+            <article class="way" id="volunteer">
+              <h3>Volunteer</h3>
+              <p>Help with research, events, public education and outreach.</p>
+            </article>
+            <article class="way" id="partner">
+              <h3>Partner</h3>
+              <p>Airports, local governments, EMS providers, schools and civic groups: invite us to brief your team or community.</p>
+            </article>
+            <article class="way" id="donate">
+              <h3>Support our work</h3>
+              <p>RAVEN-WA is a Washington nonprofit in formation and plans to apply for IRS recognition as a 501(c)(3). We are not accepting donations yet. Share your interest and we will follow up once we can receive gifts.</p>
+              <p class="legal-note">Until the IRS grants recognition, contributions should not be treated as tax-deductible.</p>
+            </article>
+          </div>
+          <article class="panel">
+            <h3>Interest form</h3>
+            <!-- Interest form: JS opens the visitor's email app. Temporary inbox is set only in the script below. -->
+            <form id="interest-form" action="#involved" method="post">
+              <div class="form-row">
+                <div>
+                  <label for="f-name">Name</label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div>
+                  <label for="f-email">Email</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+              </div>
+              <label for="f-org">Organization (optional)</label>
+              <input id="f-org" name="organization" type="text" autocomplete="organization">
+              <label for="f-interest">I am interested in</label>
+              <select id="f-interest" name="interest">
+                <option>Volunteering</option>
+                <option>Partnering with RAVEN-WA</option>
+                <option>Supporting RAVEN-WA financially</option>
+                <option>Serving on the board</option>
+                <option>Getting updates</option>
+              </select>
+              <label for="f-msg">Message (optional)</label>
+              <textarea id="f-msg" name="message"></textarea>
+              <button class="btn btn-solid" type="submit">Send my interest</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="aam" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2>Talk with us</h2>
+          <p>Questions, speaking requests or ideas for your community? We would like to hear from you.</p>
+        </div>
+        <div>
+          <p class="contact-mail">A RAVEN-WA email at @raven-wa.org is coming soon.</p>
+          <p>Until that address is ready, please use the <a href="#involved">interest form</a> and we will follow up.</p>
+          <p class="legal-note">Washington State</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="destination" id="destination" aria-label="Closing line">
+    <p class="destination-line">Where we're going, there are no roads.</p>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div class="foot-brand">
+        <img class="mark" src="assets/raven-badge.webp" width="44" height="44" alt="" loading="lazy">
+        <div>
+          <strong>RAVEN-WA</strong>
+          <p class="status">RAVEN-WA is an independent nonprofit. It supports advanced air mobility in Washington broadly and does not endorse any company.</p>
+          <p class="status">RAVEN-WA is a Washington nonprofit in formation. It plans to apply for recognition as a 501(c)(3) public charity. Contributions are not tax-deductible until that recognition is granted.</p>
+        </div>
+      </div>
+      <div class="foot-meta">
+        Regional Advanced Vertiport Ecosystem Network<br>Washington State
+        <div class="foot-links">
+          <a href="#mission">Mission</a>
+          <a href="#involved">Get involved</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <p class="concept-note">Concept preview, not yet launched</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var canvas = document.getElementById('scene-canvas');
+  if (!canvas || !canvas.getContext) return;
+
+  var ctx = canvas.getContext('2d', { alpha: false });
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = reduceMQ.matches;
+
+  var w = 0, h = 0, dpr = 1;
+  var slotTop = 0, slotH = 0;
+  var progress = 0, target = 0;
+  var time = 0, lastT = 0, running = false;
+  var shards = [];
+  var dashes = [];
+  var rain = [];
+  var trees = [];
+  var ferns = [];
+  var tufts = [];
+  var bits = [];
+  var quoteEl = document.querySelector('.destination-line');
+  var artEl = document.querySelector('.hero-art');
+
+  var GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
+  var RAIN_FONT = '"Noto Sans Mono CJK JP", "Noto Sans CJK JP", "Source Code Pro", ui-monospace, monospace';
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0;
+      a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function smooth(a, b, t) {
+    t = clamp((t - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function parseHex(hex) {
+    hex = hex.replace('#', '');
+    if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+  }
+  function lerpHex(a, b, t) {
+    var A = parseHex(a), B = parseHex(b);
+    return 'rgb(' + Math.round(lerp(A[0], B[0], t)) + ',' + Math.round(lerp(A[1], B[1], t)) + ',' + Math.round(lerp(A[2], B[2], t)) + ')';
+  }
+  function rgbaHex(hex, a) {
+    var c = parseHex(hex);
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  }
+
+  function sx(x) { return (x / 1440) * w; }
+  function sy(y) { return slotTop + (y / 620) * slotH; }
+
+  function roadEdge(y, side) {
+    // side -1 left asphalt, 1 right asphalt, -2 left shoulder, 2 right shoulder
+    var u = (y - 338) / (620 - 338);
+    if (u < 0) u = 0;
+    var map = { '-2': 530, '-1': 560, '1': 880, '2': 910 };
+    var x0 = 720, x1 = map[String(side)];
+    return x0 + (x1 - x0) * u;
+  }
+
+  function resize() {
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, vw > 1100 ? 2 : 1.75);
+    w = vw;
+    h = vh;
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var top0 = 0;
+    if (artEl) {
+      top0 = artEl.getBoundingClientRect().top + (window.scrollY || 0);
+    }
+    if (top0 > 80 && top0 < vh - 100) {
+      slotTop = top0;
+      slotH = vh - top0;
+    } else if (artEl && artEl.offsetHeight > 60 && artEl.offsetHeight < vh) {
+      slotH = artEl.offsetHeight;
+      slotTop = Math.max(0, vh - slotH);
+    } else {
+      slotH = Math.round(vh * 0.42);
+      slotTop = Math.max(0, vh - slotH);
+    }
+    buildWorld();
+  }
+
+  function buildWorld() {
+    var rng = mulberry32(1051);
+    shards = [];
+    dashes = [];
+    rain = [];
+    trees = [];
+    ferns = [];
+    tufts = [];
+    bits = [];
+
+    var rows = h < 700 ? 14 : 18;
+    var cols = 8;
+    var r, c, y0, y1, t0, t1, quad, midY, u, breakAt, i;
+
+    function quadFor(yA, yB, sL, sR) {
+      return [
+        sx(roadEdge(yA, sL)), sy(yA),
+        sx(roadEdge(yA, sR)), sy(yA),
+        sx(roadEdge(yB, sR)), sy(yB),
+        sx(roadEdge(yB, sL)), sy(yB)
+      ];
+    }
+
+    // Shoulders
+    for (r = 0; r < rows; r++) {
+      y0 = 338 + (282) * (r / rows);
+      y1 = 338 + (282) * ((r + 1) / rows);
+      midY = (y0 + y1) / 2;
+      u = (midY - 338) / 282;
+      ['L', 'R'].forEach(function (side) {
+        var q = side === 'L' ? quadFor(y0, y1, -2, -1) : quadFor(y0, y1, 1, 2);
+        shards.push({
+          q: q,
+          kind: 'shoulder',
+          breakAt: 0.10 + u * 0.22 + rng() * 0.08,
+          vx: (side === 'L' ? -1 : 1) * (0.6 + rng() * 1.2),
+          vy: -1.1 - rng() * 1.3,
+          spin: (rng() - 0.5) * 2.4,
+          digital: rng() < 0.45,
+          seed: rng()
+        });
+      });
+    }
+
+    // Asphalt tiles
+    for (r = 0; r < rows; r++) {
+      y0 = 338 + (282) * (r / rows);
+      y1 = 338 + (282) * ((r + 1) / rows);
+      midY = (y0 + y1) / 2;
+      u = (midY - 338) / 282;
+      for (c = 0; c < cols; c++) {
+        t0 = c / cols;
+        t1 = (c + 1) / cols;
+        // interpolate between left asphalt (-1) and right (1)
+        function xAt(y, t) { return roadEdge(y, -1) + (roadEdge(y, 1) - roadEdge(y, -1)) * t; }
+        quad = [sx(xAt(y0, t0)), sy(y0), sx(xAt(y0, t1)), sy(y0), sx(xAt(y1, t1)), sy(y1), sx(xAt(y1, t0)), sy(y1)];
+        shards.push({
+          q: quad,
+          kind: 'asphalt',
+          breakAt: 0.12 + u * 0.28 + Math.abs(t0 - 0.5) * 0.08 + rng() * 0.1,
+          vx: (t0 - 0.5) * (1.2 + rng() * 1.6) + (rng() - 0.5) * 0.4,
+          vy: -1.4 - rng() * 1.6,
+          spin: (rng() - 0.5) * 3.2,
+          digital: rng() < 0.55,
+          seed: rng(),
+          shade: 0.88 + rng() * 0.14
+        });
+      }
+    }
+
+    // Lane dashes in SVG space, matching original cadence
+    var dashPairs = [[370, 398], [416, 446], [464, 496], [516, 550], [570, 606]];
+    for (i = 0; i < dashPairs.length; i++) {
+      y0 = dashPairs[i][0];
+      y1 = dashPairs[i][1];
+      u = ((y0 + y1) / 2 - 338) / 282;
+      var half = 4.2;
+      function cx(y) { return 720; }
+      dashes.push({
+        q: [
+          sx(cx(y0) - half), sy(y0),
+          sx(cx(y0) + half), sy(y0),
+          sx(cx(y1) + half * 1.05), sy(y1),
+          sx(cx(y1) - half * 1.05), sy(y1)
+        ],
+        breakAt: 0.14 + u * 0.26 + rng() * 0.06,
+        vx: (rng() - 0.5) * 2.2,
+        vy: -1.6 - rng() * 1.4,
+        spin: (rng() - 0.5) * 4,
+        digital: true,
+        seed: rng()
+      });
+    }
+
+    for (i = 0; i < (w < 700 ? 70 : 120); i++) {
+      var by = 350 + rng() * 270;
+      var bt = rng();
+      var bx = roadEdge(by, -1) + (roadEdge(by, 1) - roadEdge(by, -1)) * bt;
+      bits.push({
+        x: sx(bx),
+        y: sy(by),
+        breakAt: 0.09 + rng() * 0.30,
+        vx: (bt - 0.5) * 3.2 + (rng() - 0.5) * 1.2,
+        vy: -2.4 - rng() * 2.8,
+        spin: (rng() - 0.5) * 6,
+        size: 3 + rng() * 11,
+        digital: rng() < 0.7,
+        seed: rng(),
+        w: 4 + rng() * 10,
+        h: 3 + rng() * 8
+      });
+    }
+
+    var colsN = w < 700 ? 30 : w < 1100 ? 48 : 68;
+    for (i = 0; i < colsN; i++) {
+      var cxp = (i + 0.5) / colsN;
+      // denser toward the road center
+      var bias = Math.pow(1 - Math.abs(cxp - 0.5) * 1.6, 1.2);
+      if (bias < 0 && rng() > 0.35) continue;
+      rain.push({
+        x: cxp * w,
+        y: rng() * h,
+        speed: 1.4 + rng() * 3.8,
+        len: 8 + Math.floor(rng() * 16),
+        seed: rng() * 1000,
+        size: 11 + rng() * 8,
+        center: Math.abs(cxp - 0.5) < 0.22
+      });
+    }
+
+    // Trees: left and right frames plus clearing saplings
+    function addTree(xFrac, baseY, height, width, delay, depth) {
+      trees.push({
+        x: xFrac * w,
+        y: baseY,
+        h: height,
+        wid: width,
+        delay: delay,
+        depth: depth,
+        lean: (rng() - 0.5) * 0.12,
+        seed: rng()
+      });
+    }
+
+    var ground = h - 8;
+    // Distant row along the hills
+    for (i = 0; i < 16; i++) {
+      addTree(rng() * 0.42 + (i % 2) * 0.48, sy(lerp(360, 430, rng())), 70 + rng() * 90, 36 + rng() * 28, 0.48 + rng() * 0.16, 0);
+    }
+    // Mid-ground sides
+    for (i = 0; i < 14; i++) {
+      var left = i < 7;
+      addTree(left ? rng() * 0.30 : 0.70 + rng() * 0.30, sy(lerp(500, 610, rng())), 160 + rng() * 180, 70 + rng() * 50, 0.52 + rng() * 0.18, 1);
+    }
+    // Foreground large trees framing the view
+    var frames = [
+      [0.02, 0.92], [0.10, 0.98], [0.18, 0.88],
+      [0.82, 0.90], [0.90, 0.98], [0.97, 0.93]
+    ];
+    for (i = 0; i < frames.length; i++) {
+      addTree(frames[i][0] + (rng() - 0.5) * 0.03, lerp(sy(560), ground, frames[i][1] * 0.4 + 0.4), 280 + rng() * 220, 110 + rng() * 70, 0.55 + i * 0.03 + rng() * 0.06, 2);
+    }
+    // Saplings and mid trees fill the former road bed
+    for (i = 0; i < 18; i++) {
+      var side = rng() < 0.5 ? -1 : 1;
+      var spread = 0.02 + rng() * 0.22;
+      addTree(0.5 + side * spread, sy(lerp(520, 618, rng())), 55 + rng() * 150, 30 + rng() * 46, 0.62 + rng() * 0.22, 1);
+    }
+
+    // Sort trees back to front
+    trees.sort(function (a, b) { return a.depth - b.depth || a.y - b.y; });
+
+    for (i = 0; i < 14; i++) {
+      var fl = i < 7;
+      ferns.push({
+        x: fl ? rng() * w * 0.38 : w * 0.62 + rng() * w * 0.38,
+        y: lerp(sy(540), h - 6, 0.4 + rng() * 0.6),
+        size: 28 + rng() * 48,
+        delay: 0.58 + rng() * 0.22,
+        dir: fl ? 1 : -1,
+        seed: rng()
+      });
+    }
+    // A few ferns in the road clearing
+    for (i = 0; i < 12; i++) {
+      ferns.push({
+        x: w * 0.32 + rng() * w * 0.36,
+        y: sy(545) + rng() * (h - sy(545)),
+        size: 20 + rng() * 34,
+        delay: 0.66 + rng() * 0.2,
+        dir: rng() < 0.5 ? 1 : -1,
+        seed: rng()
+      });
+    }
+
+    for (i = 0; i < 220; i++) {
+      tufts.push({
+        x: rng() * w,
+        y: lerp(sy(500), h, rng()),
+        h: 6 + rng() * 16,
+        w: 3 + rng() * 6,
+        delay: 0.42 + rng() * 0.3,
+        shade: rng(),
+        seed: rng()
+      });
+    }
+    // denser grass in the road trapezoid
+    for (i = 0; i < 160; i++) {
+      var gy = lerp(420, 620, rng());
+      var gt = rng();
+      var gx = roadEdge(gy, -2) + (roadEdge(gy, 2) - roadEdge(gy, -2)) * gt;
+      tufts.push({
+        x: sx(gx),
+        y: sy(gy),
+        h: 8 + rng() * 20,
+        w: 3 + rng() * 5,
+        delay: 0.38 + rng() * 0.28,
+        shade: rng(),
+        seed: rng(),
+        road: true
+      });
+    }
+  }
+
+  function roadPath(ctx2, pad) {
+    pad = pad || 0;
+    ctx2.beginPath();
+    ctx2.moveTo(sx(720), sy(338));
+    ctx2.lineTo(sx(530 - pad), sy(620));
+    ctx2.lineTo(sx(910 + pad), sy(620));
+    ctx2.closePath();
+  }
+
+  function drawSky(p) {
+    var g = ctx.createLinearGradient(0, 0, 0, h);
+    var topA = '#071c24', topB = '#06231c';
+    var midA = '#0b3340', midB = '#0c3a32';
+    var lowA = '#173e40', lowB = '#164834';
+    g.addColorStop(0, lerpHex(topA, topB, p * 0.85));
+    g.addColorStop(0.45, lerpHex(midA, midB, p * 0.85));
+    g.addColorStop(0.72, lerpHex(lowA, lowB, p));
+    g.addColorStop(1, lerpHex('#1a4a3c', '#1e5a38', p));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function drawLandscape(p) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, Math.max(0, slotTop - 2), w, h - slotTop + 4);
+    ctx.clip();
+    ctx.translate(0, slotTop);
+    ctx.scale(w / 1440, slotH / 620);
+
+    var sky = ctx.createLinearGradient(0, 0, 0, 620);
+    var fade = lerp(0, 0.15, p);
+    sky.addColorStop(0, 'rgba(11,51,64,' + fade + ')');
+    sky.addColorStop(0.18, lerpHex('#24586a', '#1f5c4a', p * 0.7));
+    sky.addColorStop(0.5, lerpHex('#8eaeaa', '#7eaf8e', p * 0.6));
+    sky.addColorStop(0.78, lerpHex('#e4d2a8', '#d9dc9e', p * 0.35));
+    sky.addColorStop(1, lerpHex('#f0e2bc', '#e8eab0', p * 0.3));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, 1440, 620);
+
+    var glow = ctx.createRadialGradient(720, 262, 10, 720, 268, 240);
+    glow.addColorStop(0, 'rgba(255,243,196,0.95)');
+    glow.addColorStop(0.35, 'rgba(240,212,138,0.45)');
+    glow.addColorStop(1, 'rgba(240,212,138,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.ellipse(720, 268, 220, 90, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f7e7b5';
+    ctx.beginPath();
+    ctx.arc(720, 262, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = lerpHex('#1a3f45', '#163f32', p);
+    ctx.beginPath();
+    ctx.moveTo(0, 290);
+    ctx.bezierCurveTo(160, 250, 280, 248, 400, 268);
+    ctx.bezierCurveTo(500, 284, 560, 300, 640, 292);
+    ctx.bezierCurveTo(690, 288, 700, 276, 720, 274);
+    ctx.bezierCurveTo(740, 276, 750, 288, 800, 292);
+    ctx.bezierCurveTo(880, 300, 940, 284, 1040, 268);
+    ctx.bezierCurveTo(1160, 248, 1280, 250, 1440, 290);
+    ctx.lineTo(1440, 330);
+    ctx.lineTo(0, 330);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = lerpHex('#163830', '#14462a', p);
+    ctx.beginPath();
+    ctx.moveTo(80, 318);
+    ctx.bezierCurveTo(180, 292, 250, 286, 340, 304);
+    ctx.bezierCurveTo(410, 318, 470, 336, 560, 322);
+    ctx.bezierCurveTo(620, 312, 680, 298, 720, 300);
+    ctx.bezierCurveTo(760, 298, 820, 312, 880, 322);
+    ctx.bezierCurveTo(970, 336, 1030, 318, 1100, 304);
+    ctx.bezierCurveTo(1190, 286, 1260, 292, 1360, 318);
+    ctx.lineTo(1440, 340);
+    ctx.lineTo(0, 340);
+    ctx.closePath();
+    ctx.fill();
+
+    var water = ctx.createLinearGradient(0, 330, 0, 620);
+    water.addColorStop(0, lerpHex('#1c5a62', '#1a5c48', p * 0.65));
+    water.addColorStop(0.45, lerpHex('#13464c', '#134c3a', p * 0.65));
+    water.addColorStop(1, lerpHex('#0d3234', '#0e3a28', p * 0.7));
+    ctx.fillStyle = water;
+    ctx.fillRect(0, 330, 1440, 290);
+
+    ctx.fillStyle = 'rgba(42,106,110,' + (0.28 * (1 - p * 0.4)) + ')';
+    ctx.beginPath();
+    ctx.moveTo(0, 348);
+    ctx.bezierCurveTo(180, 332, 360, 332, 720, 342);
+    ctx.bezierCurveTo(1080, 352, 1260, 352, 1440, 354);
+    ctx.lineTo(1440, 370);
+    ctx.bezierCurveTo(1260, 378, 1080, 370, 720, 364);
+    ctx.bezierCurveTo(360, 358, 180, 356, 0, 364);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawForegroundHills(p) {
+    ctx.save();
+    ctx.translate(0, slotTop);
+    ctx.scale(w / 1440, slotH / 620);
+    ctx.fillStyle = lerpHex('#10291f', '#0f3318', p);
+    ctx.beginPath();
+    ctx.moveTo(-20, 470);
+    ctx.bezierCurveTo(80, 430, 150, 400, 230, 430);
+    ctx.bezierCurveTo(300, 456, 340, 500, 430, 470);
+    ctx.bezierCurveTo(500, 446, 560, 400, 650, 430);
+    ctx.bezierCurveTo(700, 448, 710, 470, 720, 478);
+    ctx.bezierCurveTo(730, 470, 740, 448, 790, 430);
+    ctx.bezierCurveTo(880, 400, 940, 446, 1010, 470);
+    ctx.bezierCurveTo(1100, 500, 1140, 456, 1210, 430);
+    ctx.bezierCurveTo(1290, 400, 1360, 430, 1460, 470);
+    ctx.lineTo(1460, 620);
+    ctx.lineTo(-20, 620);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = lerpHex('#163828', '#15532a', p);
+    ctx.beginPath();
+    ctx.moveTo(-20, 510);
+    ctx.bezierCurveTo(60, 468, 130, 450, 200, 488);
+    ctx.bezierCurveTo(260, 520, 310, 560, 400, 528);
+    ctx.bezierCurveTo(470, 502, 530, 460, 620, 500);
+    ctx.bezierCurveTo(680, 526, 705, 560, 720, 572);
+    ctx.bezierCurveTo(735, 560, 760, 526, 820, 500);
+    ctx.bezierCurveTo(910, 460, 970, 502, 1040, 528);
+    ctx.bezierCurveTo(1130, 560, 1180, 520, 1240, 488);
+    ctx.bezierCurveTo(1310, 450, 1380, 468, 1460, 510);
+    ctx.lineTo(1460, 620);
+    ctx.lineTo(-20, 620);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function fillQuad(q) {
+    ctx.beginPath();
+    ctx.moveTo(q[0], q[1]);
+    ctx.lineTo(q[2], q[3]);
+    ctx.lineTo(q[4], q[5]);
+    ctx.lineTo(q[6], q[7]);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function transformedQuad(q, age, sh) {
+    var cx = (q[0] + q[2] + q[4] + q[6]) / 4;
+    var cy = (q[1] + q[3] + q[5] + q[7]) / 4;
+    var e = easeOut(clamp(age / 0.32, 0, 1));
+    var dx = sh.vx * e * 180;
+    var dy = sh.vy * e * 220 + 40 * e * e;
+    var rot = sh.spin * e;
+    var sc = 1 - e * 0.18;
+    var cos = Math.cos(rot), sin = Math.sin(rot);
+    var out = new Array(8);
+    for (var i = 0; i < 4; i++) {
+      var px = q[i * 2] - cx;
+      var py = q[i * 2 + 1] - cy;
+      out[i * 2] = cx + dx + (px * cos - py * sin) * sc;
+      out[i * 2 + 1] = cy + dy + (px * sin + py * cos) * sc;
+    }
+    return out;
+  }
+
+  function drawBed(p) {
+    var show = smooth(0.12, 0.4, p);
+    if (show <= 0) return;
+    ctx.save();
+    roadPath(ctx, 8);
+    ctx.clip();
+    var g = ctx.createLinearGradient(0, sy(338), 0, h);
+    g.addColorStop(0, rgbaHex('#2d5a32', 0.15 * show));
+    g.addColorStop(0.4, rgbaHex('#2f6a36', 0.55 * show));
+    g.addColorStop(1, rgbaHex('#24582c', 0.9 * show));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, slotTop, w, slotH + 4);
+    ctx.restore();
+  }
+
+  function drawBits(p) {
+    var i, b, age, e, x, y, a, rot;
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (i = 0; i < bits.length; i++) {
+      b = bits[i];
+      age = p - b.breakAt;
+      if (age <= 0) continue;
+      e = easeOut(clamp(age / 0.36, 0, 1));
+      a = 1 - clamp(age / 0.55, 0, 1);
+      if (a <= 0.02) continue;
+      x = b.x + b.vx * e * 210;
+      y = b.y + b.vy * e * 260;
+      rot = b.spin * e;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = a;
+      if (b.digital) {
+        ctx.fillStyle = age > 0.04 ? '#6dff9a' : '#c8b89a';
+        ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+        if (b.size > 7) {
+          ctx.fillStyle = 'rgba(220,255,230,' + a + ')';
+          ctx.font = '600 ' + Math.max(8, b.size) + 'px ' + RAIN_FONT;
+          ctx.fillText(GLYPHS.charAt(Math.abs(Math.floor(b.seed * 80 + time * 0.008)) % GLYPHS.length), 0, 0);
+        }
+      } else {
+        ctx.fillStyle = '#b9a78a';
+        ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawShards(p) {
+    var i, sh, age, q, alpha, col;
+    if (p < 0.08) {
+      drawIntactRoad();
+      return;
+    }
+    var baseFade = 1 - smooth(0.08, 0.48, p);
+    if (baseFade > 0.02) {
+      ctx.globalAlpha = baseFade;
+      drawIntactRoad();
+      ctx.globalAlpha = 1;
+    }
+    for (i = 0; i < shards.length; i++) {
+      sh = shards[i];
+      age = p - sh.breakAt;
+      if (age <= 0) continue;
+      q = transformedQuad(sh.q, age, sh);
+      alpha = 1 - clamp(age / 0.42, 0, 1);
+      if (alpha <= 0.02) continue;
+      if (sh.kind === 'shoulder') {
+        col = lerpHex('#4a4036', '#3a4a32', clamp(age * 3, 0, 1));
+      } else {
+        var base = sh.shade > 1 ? 1 : sh.shade;
+        var a0 = lerpHex('#d8c7a8', '#8d7c66', ((q[1] - slotTop) / slotH));
+        // mix a slight grain from shade
+        col = a0;
+        if (sh.digital && age > 0) {
+          col = lerpHex(a0, '#3cff7a', clamp(age * 2.2, 0, 0.85));
+        }
+      }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = col;
+      fillQuad(q);
+      if (sh.digital && age > 0.02 && alpha > 0.25) {
+        ctx.fillStyle = rgbaHex('#b8ffc9', alpha * 0.55);
+        var cx = (q[0] + q[4]) / 2;
+        var cy = (q[1] + q[5]) / 2;
+        var ch = GLYPHS.charAt((Math.floor(sh.seed * 80 + time * 0.006) + i) % GLYPHS.length);
+        var sz = Math.max(8, Math.abs(q[4] - q[0]) * 0.45);
+        ctx.font = '600 ' + sz + 'px ' + RAIN_FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ch, cx, cy);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    for (i = 0; i < dashes.length; i++) {
+      sh = dashes[i];
+      age = p - sh.breakAt;
+      if (age <= 0) continue;
+      q = transformedQuad(sh.q, age, sh);
+      alpha = 0.85 * (1 - clamp(age / 0.38, 0, 1));
+      if (alpha <= 0.02) continue;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = age > 0 ? lerpHex('#f3eee4', '#7dff9a', clamp(age * 2, 0, 1)) : '#f3eee4';
+      fillQuad(q);
+    }
+    ctx.globalAlpha = 1;
+    drawBits(p);
+  }
+
+  function rainIntensity(p) {
+    return smooth(0.10, 0.26, p) * (1 - smooth(0.62, 0.84, p));
+  }
+
+  function drawRain(p, dt) {
+    var intens = rainIntensity(p);
+    if (intens <= 0.01) return;
+    var i, col, row, y, ch, head, fade, size;
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (i = 0; i < rain.length; i++) {
+      col = rain[i];
+      col.y += col.speed * (dt / 16.6) * (1.5 + intens * 1.3);
+      size = col.size * (col.center ? 1.05 : 0.9);
+      if (col.y - col.len * size * 0.95 > h + 20) {
+        col.y = -20 - (col.seed * 80 % 200);
+      }
+      ctx.font = '600 ' + size + 'px ' + RAIN_FONT;
+      var local = intens * (col.center ? 1 : 0.7);
+      for (row = 0; row < col.len; row++) {
+        y = col.y - row * size * 0.95;
+        if (y < -20 || y > h + 20) continue;
+        ch = GLYPHS.charAt(Math.abs(Math.floor(col.seed + row * 13 + Math.floor(time / 90))) % GLYPHS.length);
+        head = row === 0;
+        fade = Math.max(0, 1 - row / col.len);
+        if (head) {
+          ctx.fillStyle = 'rgba(240,255,244,' + (1 * local) + ')';
+        } else if (row < 3) {
+          ctx.fillStyle = 'rgba(150,255,180,' + (0.9 * fade * local) + ')';
+        } else {
+          ctx.fillStyle = 'rgba(50,230,110,' + (0.7 * fade * local) + ')';
+        }
+        ctx.fillText(ch, col.x, y);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawEvergreen(t, grow) {
+    if (grow <= 0.02) return;
+    var H = t.h * easeOut(grow);
+    var W = t.wid * (0.72 + 0.28 * grow);
+    var x = t.x;
+    var y = t.y;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(t.lean * grow);
+    var trunk = t.depth === 0 ? '#1a2e20' : t.depth === 1 ? '#2a2418' : '#3a2e1c';
+    ctx.fillStyle = trunk;
+    ctx.fillRect(-W * 0.055, -H * 0.2, W * 0.11, H * 0.2);
+    var layers = t.depth === 0 ? 4 : 5;
+    var palettes = [
+      ['#16382a', '#1a4030', '#133226'],
+      ['#1b4a32', '#22603c', '#174432'],
+      ['#1e5a36', '#287444', '#174c2e', '#2d7a48']
+    ];
+    var pal = palettes[t.depth] || palettes[1];
+    for (var i = 0; i < layers; i++) {
+      var u = i / (layers - 1);
+      var ly = -H * 0.12 - u * H * 0.86;
+      var lw = W * (1 - u * 0.72);
+      var lh = H * (t.depth === 2 ? 0.3 : 0.34);
+      ctx.fillStyle = pal[i % pal.length];
+      ctx.beginPath();
+      ctx.moveTo(0, ly - lh * 0.85);
+      ctx.lineTo(lw * 0.52, ly + lh * 0.28);
+      ctx.quadraticCurveTo(0, ly + lh * 0.12, -lw * 0.52, ly + lh * 0.28);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawFern(f, grow) {
+    if (grow <= 0.02) return;
+    var s = f.size * easeOut(grow);
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.strokeStyle = 'rgba(36,110,58,' + (0.85 * grow) + ')';
+    ctx.lineWidth = Math.max(1.2, s * 0.05);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(f.dir * s * 0.15, -s * 0.45, f.dir * s * 0.08, -s);
+    ctx.stroke();
+    var leaflets = 7;
+    for (var i = 1; i <= leaflets; i++) {
+      var t = i / (leaflets + 1);
+      var px = f.dir * s * 0.08 * t * t + f.dir * s * 0.12 * t;
+      var py = -s * t;
+      var len = s * 0.28 * (1 - t * 0.55);
+      ctx.strokeStyle = 'rgba(' + Math.round(28 + f.seed * 20) + ',' + Math.round(100 + f.seed * 40) + ',' + Math.round(50) + ',' + (0.8 * grow) + ')';
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.quadraticCurveTo(px + f.dir * len * 0.7, py - len * 0.15, px + f.dir * len, py + len * 0.08);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.quadraticCurveTo(px - f.dir * len * 0.15, py - len * 0.1, px - f.dir * len * 0.45, py + len * 0.2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawGrass(p) {
+    var i, t, grow, col;
+    for (i = 0; i < tufts.length; i++) {
+      t = tufts[i];
+      grow = smooth(t.delay, t.delay + 0.18, p);
+      if (grow <= 0.02) continue;
+      var gh = t.h * easeOut(grow);
+      col = t.shade < 0.33 ? '#2f6a38' : t.shade < 0.66 ? '#3d7a45' : '#245c32';
+      ctx.globalAlpha = (t.road ? 0.95 : 0.7) * grow;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.15;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(t.x, t.y);
+      ctx.quadraticCurveTo(t.x + (t.seed - 0.5) * t.w, t.y - gh * 0.55, t.x + (t.seed - 0.5) * t.w * 1.4, t.y - gh);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(t.x, t.y);
+      ctx.quadraticCurveTo(t.x - (t.seed - 0.4) * t.w, t.y - gh * 0.4, t.x - t.w, t.y - gh * 0.75);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawForest(p) {
+    var i, g;
+    // mid and back trees first; foreground after hills is handled by depth
+    for (i = 0; i < trees.length; i++) {
+      if (trees[i].depth >= 2) continue;
+      g = smooth(trees[i].delay, trees[i].delay + 0.22, p);
+      drawEvergreen(trees[i], g);
+    }
+  }
+
+  function drawForestFront(p) {
+    var i, g;
+    for (i = 0; i < ferns.length; i++) {
+      g = smooth(ferns[i].delay, ferns[i].delay + 0.2, p);
+      drawFern(ferns[i], g);
+    }
+    for (i = 0; i < trees.length; i++) {
+      if (trees[i].depth < 2) continue;
+      g = smooth(trees[i].delay, trees[i].delay + 0.22, p);
+      drawEvergreen(trees[i], g);
+    }
+  }
+
+  function drawIntactRoad() {
+    ctx.save();
+    ctx.translate(0, slotTop);
+    ctx.scale(w / 1440, slotH / 620);
+    var road = ctx.createLinearGradient(720, 338, 720, 620);
+    road.addColorStop(0, '#d8c7a8');
+    road.addColorStop(1, '#6f6253');
+    ctx.fillStyle = road;
+    ctx.beginPath();
+    ctx.moveTo(720, 338);
+    ctx.lineTo(560, 620);
+    ctx.lineTo(880, 620);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#4a4036';
+    ctx.beginPath();
+    ctx.moveTo(720, 338);
+    ctx.lineTo(530, 620);
+    ctx.lineTo(562, 620);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(720, 338);
+    ctx.lineTo(878, 620);
+    ctx.lineTo(910, 620);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(243,238,228,0.85)';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(720, 370); ctx.lineTo(720, 398);
+    ctx.moveTo(720, 416); ctx.lineTo(720, 446);
+    ctx.moveTo(720, 464); ctx.lineTo(720, 496);
+    ctx.moveTo(720, 516); ctx.lineTo(720, 550);
+    ctx.moveTo(720, 570); ctx.lineTo(720, 606);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawValley(p) {
+    var show = smooth(0.45, 0.82, p);
+    if (show <= 0.01) return;
+    ctx.save();
+    ctx.translate(0, slotTop);
+    ctx.scale(w / 1440, slotH / 620);
+    ctx.globalAlpha = show;
+    ctx.fillStyle = lerpHex('#1a4a2a', '#1c5a30', p);
+    ctx.beginPath();
+    ctx.moveTo(520, 620);
+    ctx.bezierCurveTo(580, 560, 640, 500, 720, 492);
+    ctx.bezierCurveTo(800, 500, 860, 560, 920, 620);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = lerpHex('#245c32', '#2a6e38', p);
+    ctx.beginPath();
+    ctx.moveTo(560, 620);
+    ctx.bezierCurveTo(620, 575, 680, 545, 720, 540);
+    ctx.bezierCurveTo(760, 545, 820, 575, 880, 620);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawScene(p, dt, withMotion) {
+    drawSky(p);
+    drawLandscape(p);
+    drawForegroundHills(p);
+    drawValley(p);
+    if (withMotion) {
+      drawBed(p);
+      if (p < 0.95) drawShards(p);
+    } else {
+      if (p < 0.5) drawIntactRoad();
+    }
+    drawForest(p);
+    drawGrass(p);
+    drawForestFront(p);
+    if (withMotion) drawRain(p, dt);
+  }
+
+  function draw(dt) {
+    var p = clamp(progress, 0, 1);
+    if (reduce) {
+      drawScene(0, dt, false);
+      if (p > 0.001) {
+        ctx.save();
+        ctx.globalAlpha = easeInOut(p);
+        drawScene(1, dt, false);
+        // at full forest in the fade, no intact road
+        ctx.restore();
+      }
+      // The crossfade above would still show the road in the p=0 layer.
+      // Redraw forest layer properly: fade out road by not including it in p=1.
+      return;
+    }
+    drawScene(p, dt, true);
+  }
+
+  // Refined reduced-motion crossfade: two stacked worlds
+  function drawReduced() {
+    var p = clamp(progress, 0, 1);
+    if (p <= 0.001) {
+      drawSky(0);
+      drawLandscape(0);
+      drawForegroundHills(0);
+      drawIntactRoad();
+      return;
+    }
+    if (p >= 0.999) {
+      drawScene(1, 16, false);
+      return;
+    }
+    drawSky(0);
+    drawLandscape(0);
+    drawForegroundHills(0);
+    drawIntactRoad();
+    ctx.save();
+    ctx.globalAlpha = easeInOut(p);
+    drawSky(1);
+    drawLandscape(1);
+    drawForest(1);
+    drawForegroundHills(1);
+    drawGrass(1);
+    drawForestFront(1);
+    ctx.restore();
+  }
+
+  function scrollProgress() {
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    return clamp(window.scrollY / max, 0, 1);
+  }
+
+  function updateQuote() {
+    if (!quoteEl) return;
+    var sec = document.querySelector('.destination');
+    if (!sec) return;
+    var r = sec.getBoundingClientRect();
+    var start = h * 0.92;
+    var end = h * 0.42;
+    var o = clamp((start - r.top) / Math.max(1, start - end), 0, 1);
+    o = easeOut(o);
+    quoteEl.style.opacity = String(o);
+  }
+
+  function frame(t) {
+    if (!lastT) lastT = t;
+    var dt = t - lastT;
+    if (dt > 50) dt = 50;
+    lastT = t;
+    time = t;
+    target = scrollProgress();
+    if (reduce) {
+      progress = target;
+    } else {
+      progress += (target - progress) * 0.14;
+      if (Math.abs(progress - target) < 0.0004) progress = target;
+    }
+    if (reduce) drawReduced();
+    else draw(dt);
+    updateQuote();
+
+    var mid = !reduce && progress > 0.08 && progress < 0.9;
+    var chasing = Math.abs(progress - target) > 0.0004;
+    if (mid || chasing) {
+      running = true;
+      requestAnimationFrame(frame);
+    } else {
+      running = false;
+    }
+  }
+
+  function kick() {
+    target = scrollProgress();
+    if (!running) {
+      running = true;
+      lastT = 0;
+      requestAnimationFrame(frame);
+    }
+  }
+
+  var scrollTick = false;
+  function onScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function () {
+      scrollTick = false;
+      kick();
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    resize();
+    kick();
+  });
+  if (reduceMQ.addEventListener) {
+    reduceMQ.addEventListener('change', function () {
+      reduce = reduceMQ.matches;
+      kick();
+    });
+  }
+
+  resize();
+  progress = target = scrollProgress();
+  if (reduce) drawReduced();
+  else draw(16);
+  updateQuote();
+  document.body.classList.add('js-scene');
+  kick();
+})();
+
+  </script>
+  <script>
+(function () {
+  var form = document.getElementById('interest-form');
+  if (!form) return;
+  var TO = 'amagienergy@gmail.com'; // PLACEHOLDER contact address
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var subject = 'RAVEN-WA interest: ' + v('f-interest');
+    var body = 'Name: ' + v('f-name') + '\nEmail: ' + v('f-email') + '\nOrganization: ' + v('f-org') +
+      '\nInterest: ' + v('f-interest') + '\n\n' + v('f-msg');
+    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var s = document.getElementById('form-status');
+    if (s) s.textContent = 'Your email app should open with a message ready to send. If it does not, please try again from a device with an email app.';
+  });
+})();
+  </script>
+</body>
+</html>
