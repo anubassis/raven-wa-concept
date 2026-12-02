@@ -7,14 +7,14 @@
   <meta name="description" content="RAVENGO is a Washington nonprofit in formation helping airports, communities and public agencies prepare for eVTOL aircraft and vertiport integration.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#071c24">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="favicon.ico?v=20261202a" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261202a">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261202a">
+  <link rel="manifest" href="site.webmanifest?v=20261202a">
   <meta property="og:title" content="RAVENGO | RAVEN Global Organization">
   <meta property="og:description" content="Helping Washington communities prepare for vertiports and advanced air mobility.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://anubassis.github.io/raven-wa-concept/assets/ravengo-logo.png">
+  <meta property="og:image" content="https://anubassis.github.io/raven-wa-concept/assets/ravengo-logo.png?v=20261202a">
   <style>
     :root {
       --tide: #07252e;
@@ -726,6 +726,28 @@
       .hero h1 { font-size: 1.95rem; }
       .hero-lead { font-size: 1.02rem; margin-bottom: 1.2rem; }
     }
+
+    /* Winding road scene, diving raven, breathing room between sections */
+    .scene { inset: auto; top: 0; left: 0; width: 100%; height: 100vh; }
+    #bird-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 4; pointer-events: none; }
+    .gap { display: none; }
+    body.js-scene .gap { display: block; height: 115vh; pointer-events: none; }
+    body.js-scene main section { padding-top: 0; padding-bottom: 0; }
+    body.js-scene .wrap {
+      max-width: 920px;
+      background: rgba(251, 248, 242, 0.94);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    body.js-scene .policy .wrap { background: rgba(8, 32, 38, 0.93); }
+    body.js-scene .destination { min-height: 100vh; }
+    @media (max-width: 680px) {
+      body.js-scene .gap { height: 100vh; }
+      body.js-scene main section { padding-top: 0; padding-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.js-scene .gap { height: 24vh; }
+    }
   </style>
 </head>
 <body>
@@ -734,11 +756,12 @@
   <div class="scene" aria-hidden="true">
     <canvas id="scene-canvas"></canvas>
   </div>
+  <canvas id="bird-canvas" aria-hidden="true"></canvas>
 
   <header class="nav">
     <p class="concept-banner">Concept preview, not yet launched</p>
     <a class="brand" href="#top" aria-label="RAVENGO home">
-      <img class="mark" src="assets/raven-badge.webp" width="48" height="48" alt="">
+      <img class="mark" src="assets/raven-badge.webp?v=20261202a" width="48" height="48" alt="">
       <span class="brand-text">
         <span class="brand-name">RAVENGO</span>
         <span class="brand-sub">RAVEN Global Organization</span>
@@ -794,13 +817,15 @@
     </div>
   </div>
 
+  <div class="gap" aria-hidden="true"></div>
+
   <main id="content">
     <section class="aam" id="mission">
       <div class="wrap aam-grid">
         <div>
           <p class="section-kicker">Our mission</p>
           <h2>Preparing the places people already rely on</h2>
-          <img class="mission-logo" src="assets/ravengo-logo.webp" width="835" height="768" alt="RAVENGO logo: a raven in flight, with the words RAVEN Global Organization" loading="lazy" decoding="async">
+          <img class="mission-logo" src="assets/ravengo-logo.webp?v=20261202a" width="835" height="768" alt="RAVENGO logo: a raven in flight, with the words RAVEN Global Organization" loading="lazy" decoding="async">
         </div>
         <div class="aam-body">
           <p>Electric vertical takeoff and landing aircraft, often called eVTOLs, are being designed to carry people, patients and cargo over short regional trips. Before they can serve Washington well, the airports, cities and agencies that will host them need time, information and resources to plan.</p>
@@ -814,6 +839,8 @@
         </div>
       </div>
     </section>
+
+    <div class="gap" aria-hidden="true"></div>
 
     <section class="policy" id="work">
       <div class="wrap">
@@ -852,6 +879,8 @@
         </div>
       </div>
     </section>
+
+    <div class="gap" aria-hidden="true"></div>
 
     <section class="why serve" id="serve">
       <div class="wrap">
@@ -905,6 +934,8 @@
       </div>
     </section>
 
+    <div class="gap" aria-hidden="true"></div>
+
     <section class="why wa" id="washington">
       <div class="wrap">
         <p class="section-kicker">Why Washington</p>
@@ -942,6 +973,8 @@
         </div>
       </div>
     </section>
+
+    <div class="gap" aria-hidden="true"></div>
 
     <section class="why lead" id="leadership">
       <div class="wrap">
@@ -995,6 +1028,8 @@
         <div class="gov-note">RAVENGO will adopt a conflict-of-interest policy. Directors with business interests in advanced air mobility step out of any related decision. Interested in a board seat? <a href="#involved">Let us know.</a></div>
       </div>
     </section>
+
+    <div class="gap" aria-hidden="true"></div>
 
     <section class="involved" id="involved">
       <div class="wrap">
@@ -1051,6 +1086,8 @@
       </div>
     </section>
 
+    <div class="gap" aria-hidden="true"></div>
+
     <section class="aam" id="contact">
       <div class="wrap contact-grid">
         <div>
@@ -1074,7 +1111,7 @@
   <footer>
     <div class="foot">
       <div class="foot-brand">
-        <img class="mark" src="assets/raven-badge.webp" width="44" height="44" alt="" loading="lazy">
+        <img class="mark" src="assets/raven-badge.webp?v=20261202a" width="44" height="44" alt="" loading="lazy">
         <div>
           <strong>RAVENGO</strong>
           <p class="status">RAVENGO is an independent nonprofit. It supports advanced air mobility in Washington broadly and does not endorse any company.</p>
@@ -1093,979 +1130,7 @@
     </div>
   </footer>
 
-  <script>
-(function () {
-  var canvas = document.getElementById('scene-canvas');
-  if (!canvas || !canvas.getContext) return;
-
-  var ctx = canvas.getContext('2d', { alpha: false });
-  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var reduce = reduceMQ.matches;
-
-  var w = 0, h = 0, dpr = 1;
-  var slotTop = 0, slotH = 0;
-  var progress = 0, target = 0;
-  var time = 0, lastT = 0, running = false;
-  var shards = [];
-  var dashes = [];
-  var rain = [];
-  var trees = [];
-  var ferns = [];
-  var tufts = [];
-  var bits = [];
-  var quoteEl = document.querySelector('.destination-line');
-  var artEl = document.querySelector('.hero-art');
-
-  var GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
-  var RAIN_FONT = '"Noto Sans Mono CJK JP", "Noto Sans CJK JP", "Source Code Pro", ui-monospace, monospace';
-
-  function mulberry32(a) {
-    return function () {
-      a |= 0;
-      a = a + 0x6D2B79F5 | 0;
-      var t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-  function smooth(a, b, t) {
-    t = clamp((t - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
-
-  function parseHex(hex) {
-    hex = hex.replace('#', '');
-    if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
-    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
-  }
-  function lerpHex(a, b, t) {
-    var A = parseHex(a), B = parseHex(b);
-    return 'rgb(' + Math.round(lerp(A[0], B[0], t)) + ',' + Math.round(lerp(A[1], B[1], t)) + ',' + Math.round(lerp(A[2], B[2], t)) + ')';
-  }
-  function rgbaHex(hex, a) {
-    var c = parseHex(hex);
-    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
-  }
-
-  function sx(x) { return (x / 1440) * w; }
-  function sy(y) { return slotTop + (y / 620) * slotH; }
-
-  function roadEdge(y, side) {
-    // side -1 left asphalt, 1 right asphalt, -2 left shoulder, 2 right shoulder
-    var u = (y - 338) / (620 - 338);
-    if (u < 0) u = 0;
-    var map = { '-2': 530, '-1': 560, '1': 880, '2': 910 };
-    var x0 = 720, x1 = map[String(side)];
-    return x0 + (x1 - x0) * u;
-  }
-
-  function resize() {
-    var vw = window.innerWidth;
-    var vh = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, vw > 1100 ? 2 : 1.75);
-    w = vw;
-    h = vh;
-    canvas.width = Math.round(vw * dpr);
-    canvas.height = Math.round(vh * dpr);
-    canvas.style.width = vw + 'px';
-    canvas.style.height = vh + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    var top0 = 0;
-    if (artEl) {
-      top0 = artEl.getBoundingClientRect().top + (window.scrollY || 0);
-    }
-    if (top0 > 80 && top0 < vh - 100) {
-      slotTop = top0;
-      slotH = vh - top0;
-    } else if (artEl && artEl.offsetHeight > 60 && artEl.offsetHeight < vh) {
-      slotH = artEl.offsetHeight;
-      slotTop = Math.max(0, vh - slotH);
-    } else {
-      slotH = Math.round(vh * 0.42);
-      slotTop = Math.max(0, vh - slotH);
-    }
-    buildWorld();
-  }
-
-  function buildWorld() {
-    var rng = mulberry32(1051);
-    shards = [];
-    dashes = [];
-    rain = [];
-    trees = [];
-    ferns = [];
-    tufts = [];
-    bits = [];
-
-    var rows = h < 700 ? 14 : 18;
-    var cols = 8;
-    var r, c, y0, y1, t0, t1, quad, midY, u, breakAt, i;
-
-    function quadFor(yA, yB, sL, sR) {
-      return [
-        sx(roadEdge(yA, sL)), sy(yA),
-        sx(roadEdge(yA, sR)), sy(yA),
-        sx(roadEdge(yB, sR)), sy(yB),
-        sx(roadEdge(yB, sL)), sy(yB)
-      ];
-    }
-
-    // Shoulders
-    for (r = 0; r < rows; r++) {
-      y0 = 338 + (282) * (r / rows);
-      y1 = 338 + (282) * ((r + 1) / rows);
-      midY = (y0 + y1) / 2;
-      u = (midY - 338) / 282;
-      ['L', 'R'].forEach(function (side) {
-        var q = side === 'L' ? quadFor(y0, y1, -2, -1) : quadFor(y0, y1, 1, 2);
-        shards.push({
-          q: q,
-          kind: 'shoulder',
-          breakAt: 0.10 + u * 0.22 + rng() * 0.08,
-          vx: (side === 'L' ? -1 : 1) * (0.6 + rng() * 1.2),
-          vy: -1.1 - rng() * 1.3,
-          spin: (rng() - 0.5) * 2.4,
-          digital: rng() < 0.45,
-          seed: rng()
-        });
-      });
-    }
-
-    // Asphalt tiles
-    for (r = 0; r < rows; r++) {
-      y0 = 338 + (282) * (r / rows);
-      y1 = 338 + (282) * ((r + 1) / rows);
-      midY = (y0 + y1) / 2;
-      u = (midY - 338) / 282;
-      for (c = 0; c < cols; c++) {
-        t0 = c / cols;
-        t1 = (c + 1) / cols;
-        // interpolate between left asphalt (-1) and right (1)
-        function xAt(y, t) { return roadEdge(y, -1) + (roadEdge(y, 1) - roadEdge(y, -1)) * t; }
-        quad = [sx(xAt(y0, t0)), sy(y0), sx(xAt(y0, t1)), sy(y0), sx(xAt(y1, t1)), sy(y1), sx(xAt(y1, t0)), sy(y1)];
-        shards.push({
-          q: quad,
-          kind: 'asphalt',
-          breakAt: 0.12 + u * 0.28 + Math.abs(t0 - 0.5) * 0.08 + rng() * 0.1,
-          vx: (t0 - 0.5) * (1.2 + rng() * 1.6) + (rng() - 0.5) * 0.4,
-          vy: -1.4 - rng() * 1.6,
-          spin: (rng() - 0.5) * 3.2,
-          digital: rng() < 0.55,
-          seed: rng(),
-          shade: 0.88 + rng() * 0.14
-        });
-      }
-    }
-
-    // Lane dashes in SVG space, matching original cadence
-    var dashPairs = [[370, 398], [416, 446], [464, 496], [516, 550], [570, 606]];
-    for (i = 0; i < dashPairs.length; i++) {
-      y0 = dashPairs[i][0];
-      y1 = dashPairs[i][1];
-      u = ((y0 + y1) / 2 - 338) / 282;
-      var half = 4.2;
-      function cx(y) { return 720; }
-      dashes.push({
-        q: [
-          sx(cx(y0) - half), sy(y0),
-          sx(cx(y0) + half), sy(y0),
-          sx(cx(y1) + half * 1.05), sy(y1),
-          sx(cx(y1) - half * 1.05), sy(y1)
-        ],
-        breakAt: 0.14 + u * 0.26 + rng() * 0.06,
-        vx: (rng() - 0.5) * 2.2,
-        vy: -1.6 - rng() * 1.4,
-        spin: (rng() - 0.5) * 4,
-        digital: true,
-        seed: rng()
-      });
-    }
-
-    for (i = 0; i < (w < 700 ? 70 : 120); i++) {
-      var by = 350 + rng() * 270;
-      var bt = rng();
-      var bx = roadEdge(by, -1) + (roadEdge(by, 1) - roadEdge(by, -1)) * bt;
-      bits.push({
-        x: sx(bx),
-        y: sy(by),
-        breakAt: 0.09 + rng() * 0.30,
-        vx: (bt - 0.5) * 3.2 + (rng() - 0.5) * 1.2,
-        vy: -2.4 - rng() * 2.8,
-        spin: (rng() - 0.5) * 6,
-        size: 3 + rng() * 11,
-        digital: rng() < 0.7,
-        seed: rng(),
-        w: 4 + rng() * 10,
-        h: 3 + rng() * 8
-      });
-    }
-
-    var colsN = w < 700 ? 30 : w < 1100 ? 48 : 68;
-    for (i = 0; i < colsN; i++) {
-      var cxp = (i + 0.5) / colsN;
-      // denser toward the road center
-      var bias = Math.pow(1 - Math.abs(cxp - 0.5) * 1.6, 1.2);
-      if (bias < 0 && rng() > 0.35) continue;
-      rain.push({
-        x: cxp * w,
-        y: rng() * h,
-        speed: 1.4 + rng() * 3.8,
-        len: 8 + Math.floor(rng() * 16),
-        seed: rng() * 1000,
-        size: 11 + rng() * 8,
-        center: Math.abs(cxp - 0.5) < 0.22
-      });
-    }
-
-    // Trees: left and right frames plus clearing saplings
-    function addTree(xFrac, baseY, height, width, delay, depth) {
-      trees.push({
-        x: xFrac * w,
-        y: baseY,
-        h: height,
-        wid: width,
-        delay: delay,
-        depth: depth,
-        lean: (rng() - 0.5) * 0.12,
-        seed: rng()
-      });
-    }
-
-    var ground = h - 8;
-    // Distant row along the hills
-    for (i = 0; i < 16; i++) {
-      addTree(rng() * 0.42 + (i % 2) * 0.48, sy(lerp(360, 430, rng())), 70 + rng() * 90, 36 + rng() * 28, 0.48 + rng() * 0.16, 0);
-    }
-    // Mid-ground sides
-    for (i = 0; i < 14; i++) {
-      var left = i < 7;
-      addTree(left ? rng() * 0.30 : 0.70 + rng() * 0.30, sy(lerp(500, 610, rng())), 160 + rng() * 180, 70 + rng() * 50, 0.52 + rng() * 0.18, 1);
-    }
-    // Foreground large trees framing the view
-    var frames = [
-      [0.02, 0.92], [0.10, 0.98], [0.18, 0.88],
-      [0.82, 0.90], [0.90, 0.98], [0.97, 0.93]
-    ];
-    for (i = 0; i < frames.length; i++) {
-      addTree(frames[i][0] + (rng() - 0.5) * 0.03, lerp(sy(560), ground, frames[i][1] * 0.4 + 0.4), 280 + rng() * 220, 110 + rng() * 70, 0.55 + i * 0.03 + rng() * 0.06, 2);
-    }
-    // Saplings and mid trees fill the former road bed
-    for (i = 0; i < 18; i++) {
-      var side = rng() < 0.5 ? -1 : 1;
-      var spread = 0.02 + rng() * 0.22;
-      addTree(0.5 + side * spread, sy(lerp(520, 618, rng())), 55 + rng() * 150, 30 + rng() * 46, 0.62 + rng() * 0.22, 1);
-    }
-
-    // Sort trees back to front
-    trees.sort(function (a, b) { return a.depth - b.depth || a.y - b.y; });
-
-    for (i = 0; i < 14; i++) {
-      var fl = i < 7;
-      ferns.push({
-        x: fl ? rng() * w * 0.38 : w * 0.62 + rng() * w * 0.38,
-        y: lerp(sy(540), h - 6, 0.4 + rng() * 0.6),
-        size: 28 + rng() * 48,
-        delay: 0.58 + rng() * 0.22,
-        dir: fl ? 1 : -1,
-        seed: rng()
-      });
-    }
-    // A few ferns in the road clearing
-    for (i = 0; i < 12; i++) {
-      ferns.push({
-        x: w * 0.32 + rng() * w * 0.36,
-        y: sy(545) + rng() * (h - sy(545)),
-        size: 20 + rng() * 34,
-        delay: 0.66 + rng() * 0.2,
-        dir: rng() < 0.5 ? 1 : -1,
-        seed: rng()
-      });
-    }
-
-    for (i = 0; i < 220; i++) {
-      tufts.push({
-        x: rng() * w,
-        y: lerp(sy(500), h, rng()),
-        h: 6 + rng() * 16,
-        w: 3 + rng() * 6,
-        delay: 0.42 + rng() * 0.3,
-        shade: rng(),
-        seed: rng()
-      });
-    }
-    // denser grass in the road trapezoid
-    for (i = 0; i < 160; i++) {
-      var gy = lerp(420, 620, rng());
-      var gt = rng();
-      var gx = roadEdge(gy, -2) + (roadEdge(gy, 2) - roadEdge(gy, -2)) * gt;
-      tufts.push({
-        x: sx(gx),
-        y: sy(gy),
-        h: 8 + rng() * 20,
-        w: 3 + rng() * 5,
-        delay: 0.38 + rng() * 0.28,
-        shade: rng(),
-        seed: rng(),
-        road: true
-      });
-    }
-  }
-
-  function roadPath(ctx2, pad) {
-    pad = pad || 0;
-    ctx2.beginPath();
-    ctx2.moveTo(sx(720), sy(338));
-    ctx2.lineTo(sx(530 - pad), sy(620));
-    ctx2.lineTo(sx(910 + pad), sy(620));
-    ctx2.closePath();
-  }
-
-  function drawSky(p) {
-    var g = ctx.createLinearGradient(0, 0, 0, h);
-    var topA = '#071c24', topB = '#06231c';
-    var midA = '#0b3340', midB = '#0c3a32';
-    var lowA = '#173e40', lowB = '#164834';
-    g.addColorStop(0, lerpHex(topA, topB, p * 0.85));
-    g.addColorStop(0.45, lerpHex(midA, midB, p * 0.85));
-    g.addColorStop(0.72, lerpHex(lowA, lowB, p));
-    g.addColorStop(1, lerpHex('#1a4a3c', '#1e5a38', p));
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  function drawLandscape(p) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, Math.max(0, slotTop - 2), w, h - slotTop + 4);
-    ctx.clip();
-    ctx.translate(0, slotTop);
-    ctx.scale(w / 1440, slotH / 620);
-
-    var sky = ctx.createLinearGradient(0, 0, 0, 620);
-    var fade = lerp(0, 0.15, p);
-    sky.addColorStop(0, 'rgba(11,51,64,' + fade + ')');
-    sky.addColorStop(0.18, lerpHex('#24586a', '#1f5c4a', p * 0.7));
-    sky.addColorStop(0.5, lerpHex('#8eaeaa', '#7eaf8e', p * 0.6));
-    sky.addColorStop(0.78, lerpHex('#e4d2a8', '#d9dc9e', p * 0.35));
-    sky.addColorStop(1, lerpHex('#f0e2bc', '#e8eab0', p * 0.3));
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, 1440, 620);
-
-    var glow = ctx.createRadialGradient(720, 262, 10, 720, 268, 240);
-    glow.addColorStop(0, 'rgba(255,243,196,0.95)');
-    glow.addColorStop(0.35, 'rgba(240,212,138,0.45)');
-    glow.addColorStop(1, 'rgba(240,212,138,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.ellipse(720, 268, 220, 90, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#f7e7b5';
-    ctx.beginPath();
-    ctx.arc(720, 262, 28, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = lerpHex('#1a3f45', '#163f32', p);
-    ctx.beginPath();
-    ctx.moveTo(0, 290);
-    ctx.bezierCurveTo(160, 250, 280, 248, 400, 268);
-    ctx.bezierCurveTo(500, 284, 560, 300, 640, 292);
-    ctx.bezierCurveTo(690, 288, 700, 276, 720, 274);
-    ctx.bezierCurveTo(740, 276, 750, 288, 800, 292);
-    ctx.bezierCurveTo(880, 300, 940, 284, 1040, 268);
-    ctx.bezierCurveTo(1160, 248, 1280, 250, 1440, 290);
-    ctx.lineTo(1440, 330);
-    ctx.lineTo(0, 330);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = lerpHex('#163830', '#14462a', p);
-    ctx.beginPath();
-    ctx.moveTo(80, 318);
-    ctx.bezierCurveTo(180, 292, 250, 286, 340, 304);
-    ctx.bezierCurveTo(410, 318, 470, 336, 560, 322);
-    ctx.bezierCurveTo(620, 312, 680, 298, 720, 300);
-    ctx.bezierCurveTo(760, 298, 820, 312, 880, 322);
-    ctx.bezierCurveTo(970, 336, 1030, 318, 1100, 304);
-    ctx.bezierCurveTo(1190, 286, 1260, 292, 1360, 318);
-    ctx.lineTo(1440, 340);
-    ctx.lineTo(0, 340);
-    ctx.closePath();
-    ctx.fill();
-
-    var water = ctx.createLinearGradient(0, 330, 0, 620);
-    water.addColorStop(0, lerpHex('#1c5a62', '#1a5c48', p * 0.65));
-    water.addColorStop(0.45, lerpHex('#13464c', '#134c3a', p * 0.65));
-    water.addColorStop(1, lerpHex('#0d3234', '#0e3a28', p * 0.7));
-    ctx.fillStyle = water;
-    ctx.fillRect(0, 330, 1440, 290);
-
-    ctx.fillStyle = 'rgba(42,106,110,' + (0.28 * (1 - p * 0.4)) + ')';
-    ctx.beginPath();
-    ctx.moveTo(0, 348);
-    ctx.bezierCurveTo(180, 332, 360, 332, 720, 342);
-    ctx.bezierCurveTo(1080, 352, 1260, 352, 1440, 354);
-    ctx.lineTo(1440, 370);
-    ctx.bezierCurveTo(1260, 378, 1080, 370, 720, 364);
-    ctx.bezierCurveTo(360, 358, 180, 356, 0, 364);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function drawForegroundHills(p) {
-    ctx.save();
-    ctx.translate(0, slotTop);
-    ctx.scale(w / 1440, slotH / 620);
-    ctx.fillStyle = lerpHex('#10291f', '#0f3318', p);
-    ctx.beginPath();
-    ctx.moveTo(-20, 470);
-    ctx.bezierCurveTo(80, 430, 150, 400, 230, 430);
-    ctx.bezierCurveTo(300, 456, 340, 500, 430, 470);
-    ctx.bezierCurveTo(500, 446, 560, 400, 650, 430);
-    ctx.bezierCurveTo(700, 448, 710, 470, 720, 478);
-    ctx.bezierCurveTo(730, 470, 740, 448, 790, 430);
-    ctx.bezierCurveTo(880, 400, 940, 446, 1010, 470);
-    ctx.bezierCurveTo(1100, 500, 1140, 456, 1210, 430);
-    ctx.bezierCurveTo(1290, 400, 1360, 430, 1460, 470);
-    ctx.lineTo(1460, 620);
-    ctx.lineTo(-20, 620);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = lerpHex('#163828', '#15532a', p);
-    ctx.beginPath();
-    ctx.moveTo(-20, 510);
-    ctx.bezierCurveTo(60, 468, 130, 450, 200, 488);
-    ctx.bezierCurveTo(260, 520, 310, 560, 400, 528);
-    ctx.bezierCurveTo(470, 502, 530, 460, 620, 500);
-    ctx.bezierCurveTo(680, 526, 705, 560, 720, 572);
-    ctx.bezierCurveTo(735, 560, 760, 526, 820, 500);
-    ctx.bezierCurveTo(910, 460, 970, 502, 1040, 528);
-    ctx.bezierCurveTo(1130, 560, 1180, 520, 1240, 488);
-    ctx.bezierCurveTo(1310, 450, 1380, 468, 1460, 510);
-    ctx.lineTo(1460, 620);
-    ctx.lineTo(-20, 620);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function fillQuad(q) {
-    ctx.beginPath();
-    ctx.moveTo(q[0], q[1]);
-    ctx.lineTo(q[2], q[3]);
-    ctx.lineTo(q[4], q[5]);
-    ctx.lineTo(q[6], q[7]);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  function transformedQuad(q, age, sh) {
-    var cx = (q[0] + q[2] + q[4] + q[6]) / 4;
-    var cy = (q[1] + q[3] + q[5] + q[7]) / 4;
-    var e = easeOut(clamp(age / 0.32, 0, 1));
-    var dx = sh.vx * e * 180;
-    var dy = sh.vy * e * 220 + 40 * e * e;
-    var rot = sh.spin * e;
-    var sc = 1 - e * 0.18;
-    var cos = Math.cos(rot), sin = Math.sin(rot);
-    var out = new Array(8);
-    for (var i = 0; i < 4; i++) {
-      var px = q[i * 2] - cx;
-      var py = q[i * 2 + 1] - cy;
-      out[i * 2] = cx + dx + (px * cos - py * sin) * sc;
-      out[i * 2 + 1] = cy + dy + (px * sin + py * cos) * sc;
-    }
-    return out;
-  }
-
-  function drawBed(p) {
-    var show = smooth(0.12, 0.4, p);
-    if (show <= 0) return;
-    ctx.save();
-    roadPath(ctx, 8);
-    ctx.clip();
-    var g = ctx.createLinearGradient(0, sy(338), 0, h);
-    g.addColorStop(0, rgbaHex('#2d5a32', 0.15 * show));
-    g.addColorStop(0.4, rgbaHex('#2f6a36', 0.55 * show));
-    g.addColorStop(1, rgbaHex('#24582c', 0.9 * show));
-    ctx.fillStyle = g;
-    ctx.fillRect(0, slotTop, w, slotH + 4);
-    ctx.restore();
-  }
-
-  function drawBits(p) {
-    var i, b, age, e, x, y, a, rot;
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (i = 0; i < bits.length; i++) {
-      b = bits[i];
-      age = p - b.breakAt;
-      if (age <= 0) continue;
-      e = easeOut(clamp(age / 0.36, 0, 1));
-      a = 1 - clamp(age / 0.55, 0, 1);
-      if (a <= 0.02) continue;
-      x = b.x + b.vx * e * 210;
-      y = b.y + b.vy * e * 260;
-      rot = b.spin * e;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.globalAlpha = a;
-      if (b.digital) {
-        ctx.fillStyle = age > 0.04 ? '#6dff9a' : '#c8b89a';
-        ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-        if (b.size > 7) {
-          ctx.fillStyle = 'rgba(220,255,230,' + a + ')';
-          ctx.font = '600 ' + Math.max(8, b.size) + 'px ' + RAIN_FONT;
-          ctx.fillText(GLYPHS.charAt(Math.abs(Math.floor(b.seed * 80 + time * 0.008)) % GLYPHS.length), 0, 0);
-        }
-      } else {
-        ctx.fillStyle = '#b9a78a';
-        ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-      }
-      ctx.restore();
-    }
-    ctx.restore();
-  }
-
-  function drawShards(p) {
-    var i, sh, age, q, alpha, col;
-    if (p < 0.08) {
-      drawIntactRoad();
-      return;
-    }
-    var baseFade = 1 - smooth(0.08, 0.48, p);
-    if (baseFade > 0.02) {
-      ctx.globalAlpha = baseFade;
-      drawIntactRoad();
-      ctx.globalAlpha = 1;
-    }
-    for (i = 0; i < shards.length; i++) {
-      sh = shards[i];
-      age = p - sh.breakAt;
-      if (age <= 0) continue;
-      q = transformedQuad(sh.q, age, sh);
-      alpha = 1 - clamp(age / 0.42, 0, 1);
-      if (alpha <= 0.02) continue;
-      if (sh.kind === 'shoulder') {
-        col = lerpHex('#4a4036', '#3a4a32', clamp(age * 3, 0, 1));
-      } else {
-        var base = sh.shade > 1 ? 1 : sh.shade;
-        var a0 = lerpHex('#d8c7a8', '#8d7c66', ((q[1] - slotTop) / slotH));
-        // mix a slight grain from shade
-        col = a0;
-        if (sh.digital && age > 0) {
-          col = lerpHex(a0, '#3cff7a', clamp(age * 2.2, 0, 0.85));
-        }
-      }
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = col;
-      fillQuad(q);
-      if (sh.digital && age > 0.02 && alpha > 0.25) {
-        ctx.fillStyle = rgbaHex('#b8ffc9', alpha * 0.55);
-        var cx = (q[0] + q[4]) / 2;
-        var cy = (q[1] + q[5]) / 2;
-        var ch = GLYPHS.charAt((Math.floor(sh.seed * 80 + time * 0.006) + i) % GLYPHS.length);
-        var sz = Math.max(8, Math.abs(q[4] - q[0]) * 0.45);
-        ctx.font = '600 ' + sz + 'px ' + RAIN_FONT;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(ch, cx, cy);
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    for (i = 0; i < dashes.length; i++) {
-      sh = dashes[i];
-      age = p - sh.breakAt;
-      if (age <= 0) continue;
-      q = transformedQuad(sh.q, age, sh);
-      alpha = 0.85 * (1 - clamp(age / 0.38, 0, 1));
-      if (alpha <= 0.02) continue;
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = age > 0 ? lerpHex('#f3eee4', '#7dff9a', clamp(age * 2, 0, 1)) : '#f3eee4';
-      fillQuad(q);
-    }
-    ctx.globalAlpha = 1;
-    drawBits(p);
-  }
-
-  function rainIntensity(p) {
-    return smooth(0.10, 0.26, p) * (1 - smooth(0.62, 0.84, p));
-  }
-
-  function drawRain(p, dt) {
-    var intens = rainIntensity(p);
-    if (intens <= 0.01) return;
-    var i, col, row, y, ch, head, fade, size;
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (i = 0; i < rain.length; i++) {
-      col = rain[i];
-      col.y += col.speed * (dt / 16.6) * (1.5 + intens * 1.3);
-      size = col.size * (col.center ? 1.05 : 0.9);
-      if (col.y - col.len * size * 0.95 > h + 20) {
-        col.y = -20 - (col.seed * 80 % 200);
-      }
-      ctx.font = '600 ' + size + 'px ' + RAIN_FONT;
-      var local = intens * (col.center ? 1 : 0.7);
-      for (row = 0; row < col.len; row++) {
-        y = col.y - row * size * 0.95;
-        if (y < -20 || y > h + 20) continue;
-        ch = GLYPHS.charAt(Math.abs(Math.floor(col.seed + row * 13 + Math.floor(time / 90))) % GLYPHS.length);
-        head = row === 0;
-        fade = Math.max(0, 1 - row / col.len);
-        if (head) {
-          ctx.fillStyle = 'rgba(240,255,244,' + (1 * local) + ')';
-        } else if (row < 3) {
-          ctx.fillStyle = 'rgba(150,255,180,' + (0.9 * fade * local) + ')';
-        } else {
-          ctx.fillStyle = 'rgba(50,230,110,' + (0.7 * fade * local) + ')';
-        }
-        ctx.fillText(ch, col.x, y);
-      }
-    }
-    ctx.restore();
-  }
-
-  function drawEvergreen(t, grow) {
-    if (grow <= 0.02) return;
-    var H = t.h * easeOut(grow);
-    var W = t.wid * (0.72 + 0.28 * grow);
-    var x = t.x;
-    var y = t.y;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(t.lean * grow);
-    var trunk = t.depth === 0 ? '#1a2e20' : t.depth === 1 ? '#2a2418' : '#3a2e1c';
-    ctx.fillStyle = trunk;
-    ctx.fillRect(-W * 0.055, -H * 0.2, W * 0.11, H * 0.2);
-    var layers = t.depth === 0 ? 4 : 5;
-    var palettes = [
-      ['#16382a', '#1a4030', '#133226'],
-      ['#1b4a32', '#22603c', '#174432'],
-      ['#1e5a36', '#287444', '#174c2e', '#2d7a48']
-    ];
-    var pal = palettes[t.depth] || palettes[1];
-    for (var i = 0; i < layers; i++) {
-      var u = i / (layers - 1);
-      var ly = -H * 0.12 - u * H * 0.86;
-      var lw = W * (1 - u * 0.72);
-      var lh = H * (t.depth === 2 ? 0.3 : 0.34);
-      ctx.fillStyle = pal[i % pal.length];
-      ctx.beginPath();
-      ctx.moveTo(0, ly - lh * 0.85);
-      ctx.lineTo(lw * 0.52, ly + lh * 0.28);
-      ctx.quadraticCurveTo(0, ly + lh * 0.12, -lw * 0.52, ly + lh * 0.28);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawFern(f, grow) {
-    if (grow <= 0.02) return;
-    var s = f.size * easeOut(grow);
-    ctx.save();
-    ctx.translate(f.x, f.y);
-    ctx.strokeStyle = 'rgba(36,110,58,' + (0.85 * grow) + ')';
-    ctx.lineWidth = Math.max(1.2, s * 0.05);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(f.dir * s * 0.15, -s * 0.45, f.dir * s * 0.08, -s);
-    ctx.stroke();
-    var leaflets = 7;
-    for (var i = 1; i <= leaflets; i++) {
-      var t = i / (leaflets + 1);
-      var px = f.dir * s * 0.08 * t * t + f.dir * s * 0.12 * t;
-      var py = -s * t;
-      var len = s * 0.28 * (1 - t * 0.55);
-      ctx.strokeStyle = 'rgba(' + Math.round(28 + f.seed * 20) + ',' + Math.round(100 + f.seed * 40) + ',' + Math.round(50) + ',' + (0.8 * grow) + ')';
-      ctx.lineWidth = Math.max(1, s * 0.04);
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.quadraticCurveTo(px + f.dir * len * 0.7, py - len * 0.15, px + f.dir * len, py + len * 0.08);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.quadraticCurveTo(px - f.dir * len * 0.15, py - len * 0.1, px - f.dir * len * 0.45, py + len * 0.2);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function drawGrass(p) {
-    var i, t, grow, col;
-    for (i = 0; i < tufts.length; i++) {
-      t = tufts[i];
-      grow = smooth(t.delay, t.delay + 0.18, p);
-      if (grow <= 0.02) continue;
-      var gh = t.h * easeOut(grow);
-      col = t.shade < 0.33 ? '#2f6a38' : t.shade < 0.66 ? '#3d7a45' : '#245c32';
-      ctx.globalAlpha = (t.road ? 0.95 : 0.7) * grow;
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 1.15;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(t.x, t.y);
-      ctx.quadraticCurveTo(t.x + (t.seed - 0.5) * t.w, t.y - gh * 0.55, t.x + (t.seed - 0.5) * t.w * 1.4, t.y - gh);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(t.x, t.y);
-      ctx.quadraticCurveTo(t.x - (t.seed - 0.4) * t.w, t.y - gh * 0.4, t.x - t.w, t.y - gh * 0.75);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function drawForest(p) {
-    var i, g;
-    // mid and back trees first; foreground after hills is handled by depth
-    for (i = 0; i < trees.length; i++) {
-      if (trees[i].depth >= 2) continue;
-      g = smooth(trees[i].delay, trees[i].delay + 0.22, p);
-      drawEvergreen(trees[i], g);
-    }
-  }
-
-  function drawForestFront(p) {
-    var i, g;
-    for (i = 0; i < ferns.length; i++) {
-      g = smooth(ferns[i].delay, ferns[i].delay + 0.2, p);
-      drawFern(ferns[i], g);
-    }
-    for (i = 0; i < trees.length; i++) {
-      if (trees[i].depth < 2) continue;
-      g = smooth(trees[i].delay, trees[i].delay + 0.22, p);
-      drawEvergreen(trees[i], g);
-    }
-  }
-
-  function drawIntactRoad() {
-    ctx.save();
-    ctx.translate(0, slotTop);
-    ctx.scale(w / 1440, slotH / 620);
-    var road = ctx.createLinearGradient(720, 338, 720, 620);
-    road.addColorStop(0, '#d8c7a8');
-    road.addColorStop(1, '#6f6253');
-    ctx.fillStyle = road;
-    ctx.beginPath();
-    ctx.moveTo(720, 338);
-    ctx.lineTo(560, 620);
-    ctx.lineTo(880, 620);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#4a4036';
-    ctx.beginPath();
-    ctx.moveTo(720, 338);
-    ctx.lineTo(530, 620);
-    ctx.lineTo(562, 620);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(720, 338);
-    ctx.lineTo(878, 620);
-    ctx.lineTo(910, 620);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(243,238,228,0.85)';
-    ctx.lineWidth = 6;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(720, 370); ctx.lineTo(720, 398);
-    ctx.moveTo(720, 416); ctx.lineTo(720, 446);
-    ctx.moveTo(720, 464); ctx.lineTo(720, 496);
-    ctx.moveTo(720, 516); ctx.lineTo(720, 550);
-    ctx.moveTo(720, 570); ctx.lineTo(720, 606);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawValley(p) {
-    var show = smooth(0.45, 0.82, p);
-    if (show <= 0.01) return;
-    ctx.save();
-    ctx.translate(0, slotTop);
-    ctx.scale(w / 1440, slotH / 620);
-    ctx.globalAlpha = show;
-    ctx.fillStyle = lerpHex('#1a4a2a', '#1c5a30', p);
-    ctx.beginPath();
-    ctx.moveTo(520, 620);
-    ctx.bezierCurveTo(580, 560, 640, 500, 720, 492);
-    ctx.bezierCurveTo(800, 500, 860, 560, 920, 620);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = lerpHex('#245c32', '#2a6e38', p);
-    ctx.beginPath();
-    ctx.moveTo(560, 620);
-    ctx.bezierCurveTo(620, 575, 680, 545, 720, 540);
-    ctx.bezierCurveTo(760, 545, 820, 575, 880, 620);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawScene(p, dt, withMotion) {
-    drawSky(p);
-    drawLandscape(p);
-    drawForegroundHills(p);
-    drawValley(p);
-    if (withMotion) {
-      drawBed(p);
-      if (p < 0.95) drawShards(p);
-    } else {
-      if (p < 0.5) drawIntactRoad();
-    }
-    drawForest(p);
-    drawGrass(p);
-    drawForestFront(p);
-    if (withMotion) drawRain(p, dt);
-  }
-
-  function draw(dt) {
-    var p = clamp(progress, 0, 1);
-    if (reduce) {
-      drawScene(0, dt, false);
-      if (p > 0.001) {
-        ctx.save();
-        ctx.globalAlpha = easeInOut(p);
-        drawScene(1, dt, false);
-        // at full forest in the fade, no intact road
-        ctx.restore();
-      }
-      // The crossfade above would still show the road in the p=0 layer.
-      // Redraw forest layer properly: fade out road by not including it in p=1.
-      return;
-    }
-    drawScene(p, dt, true);
-  }
-
-  // Refined reduced-motion crossfade: two stacked worlds
-  function drawReduced() {
-    var p = clamp(progress, 0, 1);
-    if (p <= 0.001) {
-      drawSky(0);
-      drawLandscape(0);
-      drawForegroundHills(0);
-      drawIntactRoad();
-      return;
-    }
-    if (p >= 0.999) {
-      drawScene(1, 16, false);
-      return;
-    }
-    drawSky(0);
-    drawLandscape(0);
-    drawForegroundHills(0);
-    drawIntactRoad();
-    ctx.save();
-    ctx.globalAlpha = easeInOut(p);
-    drawSky(1);
-    drawLandscape(1);
-    drawForest(1);
-    drawForegroundHills(1);
-    drawGrass(1);
-    drawForestFront(1);
-    ctx.restore();
-  }
-
-  function scrollProgress() {
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    return clamp(window.scrollY / max, 0, 1);
-  }
-
-  function updateQuote() {
-    if (!quoteEl) return;
-    var sec = document.querySelector('.destination');
-    if (!sec) return;
-    var r = sec.getBoundingClientRect();
-    var start = h * 0.92;
-    var end = h * 0.42;
-    var o = clamp((start - r.top) / Math.max(1, start - end), 0, 1);
-    o = easeOut(o);
-    quoteEl.style.opacity = String(o);
-  }
-
-  function frame(t) {
-    if (!lastT) lastT = t;
-    var dt = t - lastT;
-    if (dt > 50) dt = 50;
-    lastT = t;
-    time = t;
-    target = scrollProgress();
-    if (reduce) {
-      progress = target;
-    } else {
-      progress += (target - progress) * 0.14;
-      if (Math.abs(progress - target) < 0.0004) progress = target;
-    }
-    if (reduce) drawReduced();
-    else draw(dt);
-    updateQuote();
-
-    var mid = !reduce && progress > 0.08 && progress < 0.9;
-    var chasing = Math.abs(progress - target) > 0.0004;
-    if (mid || chasing) {
-      running = true;
-      requestAnimationFrame(frame);
-    } else {
-      running = false;
-    }
-  }
-
-  function kick() {
-    target = scrollProgress();
-    if (!running) {
-      running = true;
-      lastT = 0;
-      requestAnimationFrame(frame);
-    }
-  }
-
-  var scrollTick = false;
-  function onScroll() {
-    if (scrollTick) return;
-    scrollTick = true;
-    requestAnimationFrame(function () {
-      scrollTick = false;
-      kick();
-    });
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () {
-    resize();
-    kick();
-  });
-  if (reduceMQ.addEventListener) {
-    reduceMQ.addEventListener('change', function () {
-      reduce = reduceMQ.matches;
-      kick();
-    });
-  }
-
-  resize();
-  progress = target = scrollProgress();
-  if (reduce) drawReduced();
-  else draw(16);
-  updateQuote();
-  document.body.classList.add('js-scene');
-  kick();
-})();
-
-  </script>
+  <script src="assets/scene.js?v=20261202a"></script>
   <script>
 (function () {
   var form = document.getElementById('interest-form');
