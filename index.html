@@ -7,14 +7,14 @@
   <meta name="description" content="RAVENGO is a Washington nonprofit in formation helping airports, communities and public agencies prepare for eVTOL aircraft and vertiport integration.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#071c24">
-  <link rel="icon" href="favicon.ico?v=20261202a" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261202a">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261202a">
-  <link rel="manifest" href="site.webmanifest?v=20261202a">
+  <link rel="icon" href="favicon.ico?v=20261202b" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261202b">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261202b">
+  <link rel="manifest" href="site.webmanifest?v=20261202b">
   <meta property="og:title" content="RAVENGO | RAVEN Global Organization">
   <meta property="og:description" content="Helping Washington communities prepare for vertiports and advanced air mobility.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://anubassis.github.io/raven-wa-concept/assets/ravengo-logo.png?v=20261202a">
+  <meta property="og:image" content="https://anubassis.github.io/raven-wa-concept/assets/ravengo-logo.png?v=20261202b">
   <style>
     :root {
       --tide: #07252e;
@@ -740,13 +740,42 @@
       backdrop-filter: none;
     }
     body.js-scene .policy .wrap { background: rgba(8, 32, 38, 0.93); }
-    body.js-scene .destination { min-height: 100vh; }
+    body.js-scene .destination {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16vh 8vw 22vh;
+    }
+    body.js-scene .finale-gap { display: block; height: 145vh; width: 100%; pointer-events: none; }
+    .finale-caption {
+      font-family: var(--sans);
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+      text-align: center;
+      color: #f7f3ea;
+      margin: 0 auto;
+      width: fit-content;
+      max-width: calc(100% - 2rem);
+      padding: 0.45rem 1.15rem;
+      border-radius: 2rem;
+      background: rgba(7, 28, 36, 0.72);
+      box-shadow: 0 4px 22px rgba(7, 28, 36, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
     @media (max-width: 680px) {
       body.js-scene .gap { height: 100vh; }
       body.js-scene main section { padding-top: 0; padding-bottom: 0; }
+      body.js-scene .finale-gap { height: 135vh; }
+      body.js-scene .destination { padding: 12vh 6vw 20vh; }
     }
     @media (prefers-reduced-motion: reduce) {
       body.js-scene .gap { height: 24vh; }
+      body.js-scene .finale-gap { height: 70vh; }
+      body.js-scene .destination { padding: 16vh 8vw 28vh; }
     }
   </style>
 </head>
@@ -761,7 +790,7 @@
   <header class="nav">
     <p class="concept-banner">Concept preview, not yet launched</p>
     <a class="brand" href="#top" aria-label="RAVENGO home">
-      <img class="mark" src="assets/raven-badge.webp?v=20261202a" width="48" height="48" alt="">
+      <img class="mark" src="assets/raven-badge.webp?v=20261202b" width="48" height="48" alt="">
       <span class="brand-text">
         <span class="brand-name">RAVENGO</span>
         <span class="brand-sub">RAVEN Global Organization</span>
@@ -825,7 +854,7 @@
         <div>
           <p class="section-kicker">Our mission</p>
           <h2>Preparing the places people already rely on</h2>
-          <img class="mission-logo" src="assets/ravengo-logo.webp?v=20261202a" width="835" height="768" alt="RAVENGO logo: a raven in flight, with the words RAVEN Global Organization" loading="lazy" decoding="async">
+          <img class="mission-logo" src="assets/ravengo-logo.webp?v=20261202b" width="835" height="768" alt="RAVENGO logo: a raven in flight, with the words RAVEN Global Organization" loading="lazy" decoding="async">
         </div>
         <div class="aam-body">
           <p>Electric vertical takeoff and landing aircraft, often called eVTOLs, are being designed to carry people, patients and cargo over short regional trips. Before they can serve Washington well, the airports, cities and agencies that will host them need time, information and resources to plan.</p>
@@ -1104,14 +1133,16 @@
     </section>
   </main>
 
-  <section class="destination" id="destination" aria-label="Closing line">
+  <section class="destination" id="destination" aria-label="Closing line and illustrative concept">
     <p class="destination-line">Where we're going, there are no roads.</p>
+    <div class="finale-gap" aria-hidden="true"></div>
+    <p class="finale-caption">Illustrative concept, not an operating service.</p>
   </section>
 
   <footer>
     <div class="foot">
       <div class="foot-brand">
-        <img class="mark" src="assets/raven-badge.webp?v=20261202a" width="44" height="44" alt="" loading="lazy">
+        <img class="mark" src="assets/raven-badge.webp?v=20261202b" width="44" height="44" alt="" loading="lazy">
         <div>
           <strong>RAVENGO</strong>
           <p class="status">RAVENGO is an independent nonprofit. It supports advanced air mobility in Washington broadly and does not endorse any company.</p>
@@ -1130,7 +1161,7 @@
     </div>
   </footer>
 
-  <script src="assets/scene.js?v=20261202a"></script>
+  <script src="assets/scene.js?v=20261202b"></script>
   <script>
 (function () {
   var form = document.getElementById('interest-form');

@@ -1,5 +1,5 @@
 /* RAVENGO scene: a winding road that a diving raven dismantles as you scroll,
-   then forest takes its place. Canvas 2D, transforms only, no libraries. */
+   then the raven assembles a vertiport where the road was. Canvas 2D, transforms only, no libraries. */
 (function () {
   'use strict';
 
@@ -455,8 +455,10 @@
     ctx.restore();
   }
   function growOf(item, pw) {
-    if (item.tile >= 0) return smooth(0, 1, tileG[item.tile]);
-    return smooth(item.delay, item.delay + 0.2, pw);
+    var g = item.tile >= 0 ? smooth(0, 1, tileG[item.tile]) : smooth(item.delay, item.delay + 0.2, pw);
+    var f = clearingFade(item.x, item.y, item);
+    if (f > 0.5) return 0;
+    return g * (1 - f);
   }
   function drawGrass(pw) {
     var i, t, grow, gh, col;
@@ -600,9 +602,363 @@
     for (k = 0; k < K; k++) {
       if (U[k] > 0 && U[k] < 1) { drawDive(k, U[k], unit); any = true; }
     }
-    if (uF > 0 && uF < 1) { drawFlyaway(uF, unit); any = true; }
+    if (drawDeliveries(finaleV, unit)) any = true;
     bctx.globalAlpha = 1;
     birdDirty = any;
+  }
+
+  /* ---------- vertiport finale ---------- */
+  var finaleV = 0, capEl = document.querySelector('.finale-caption');
+  var PAD_T = 0.58;
+  var DEL_IMP = 0.42;
+  var VP = [
+    { id: 'pad',    t0: 0.03, t1: 0.20 },
+    { id: 'mark',   t0: 0.16, t1: 0.32 },
+    { id: 'lights', t0: 0.28, t1: 0.44 },
+    { id: 'sock',   t0: 0.40, t1: 0.54 },
+    { id: 'canopy', t0: 0.50, t1: 0.64 }
+  ];
+  var LIGHT_ON = 0.68;
+  var EV_A = 0.74;
+  var EV_B = 0.94;
+  var pad = { x: 0, y: 0, s: 80 };
+  var TAU = Math.PI * 2;
+
+  function finaleProgress(sy) {
+    if (!destTop) return 0;
+    var maxs = Math.max(1, document.documentElement.scrollHeight - (window.innerHeight || h));
+    var start = Math.min(destTop - 0.08 * h, maxs - 0.55 * h);
+    var end = maxs;
+    if (end <= start) { start = Math.max(0, maxs - h); end = maxs; }
+    return clamp((sy - start) / Math.max(1, end - start), 0, 1.15);
+  }
+
+  function setPad() {
+    var want = mobile ? 0.48 : PAD_T, k, t, best = 0, bd = 1e9;
+    for (k = 0; k <= N; k++) {
+      t = Math.pow(k / N, 1.4);
+      if (Math.abs(t - want) < bd) { bd = Math.abs(t - want); best = k; }
+    }
+    pad.s = clamp(HW[best] * 3.4 + w * 0.035, mobile ? 72 : 96, mobile ? w * 0.30 : w * 0.195);
+    pad.x = clamp(CX[best], pad.s * 1.45, w - pad.s * 1.45);
+    pad.y = Y[best];
+  }
+
+  function settle(v, t0, t1) {
+    var u = clamp((v - (t0 + (t1 - t0) * DEL_IMP)) / (0.12 + (t1 - t0) * 0.25), 0, 1);
+    return easeOut(u);
+  }
+
+  function clearingFade(x, y, item) {
+    var amt, dx, dy, d, f, adx, half, overlapsY;
+    if (finaleV <= 0) return 0;
+    amt = smooth(0.0, 0.12, finaleV);
+    dx = (x - pad.x) / (pad.s * (mobile ? 1.5 : 1.35));
+    dy = (y - pad.y) / (pad.s * (mobile ? 1.15 : 0.8));
+    d = dx * dx + dy * dy;
+    f = d < 1 ? (1 - d) : 0;
+    if (item && item.depth >= 2 && item.h) {
+      half = (item.wid || item.h * 0.5) * 0.55;
+      adx = Math.abs(x - pad.x) / (pad.s * 1.2 + half);
+      overlapsY = (y > pad.y - pad.s * 0.6) && (y - item.h < pad.y + pad.s * 0.55);
+      if (overlapsY && adx < 1) f = Math.max(f, Math.pow(1 - adx, 0.55));
+    }
+    return amt * f;
+  }
+
+  function ellipsePath(cx, cy, rx, ry) {
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU);
+  }
+
+  function drawWindsock(x, y, s, a, tnow, frozen) {
+    var lean = frozen ? 0.35 : 0.32 + 0.16 * Math.sin(tnow * 0.0032);
+    var flap = frozen ? 0 : 0.12 * Math.sin(tnow * 0.007);
+    var i, px, py, L = s * 0.95, pole = s * 1.35;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+    ctx.strokeStyle = '#2a2418'; ctx.lineWidth = Math.max(2, s * 0.07); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -pole); ctx.stroke();
+    ctx.fillStyle = '#3a3328'; ctx.beginPath(); ctx.arc(0, -pole, s * 0.07, 0, TAU); ctx.fill();
+    ctx.save(); ctx.translate(0, -pole); ctx.rotate(lean);
+    for (i = 0; i < 4; i++) {
+      px = (i / 4) * L; py = flap * s * (i / 4);
+      ctx.fillStyle = i % 2 === 0 ? '#d4782a' : '#f3ead6';
+      ctx.beginPath();
+      ctx.moveTo(px, py - s * 0.22 * (1 - i / 5));
+      ctx.lineTo(px + L / 4, py - s * 0.18 * (1 - (i + 1) / 5) + flap * s * 0.15);
+      ctx.lineTo(px + L / 4, py + s * 0.18 * (1 - (i + 1) / 5) + flap * s * 0.15);
+      ctx.lineTo(px, py + s * 0.22 * (1 - i / 5));
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore(); ctx.restore();
+  }
+
+  function drawCanopy(p, a) {
+    var W = p.s * 0.92, H = p.s * 0.32, D = p.s * 0.26;
+    var x = p.x + p.s * 1.2, y = p.y + p.s * 0.2;
+    var post, i;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+    ctx.fillStyle = 'rgba(20, 28, 18, 0.3)';
+    ellipsePath(0, 10, W * 0.72, H * 0.32); ctx.fill();
+    ctx.fillStyle = '#3a3228';
+    ctx.fillRect(-W * 0.38, -H * 0.08, Math.max(2.5, p.s * 0.035), H * 0.08);
+    ctx.fillRect(W * 0.22, -H * 0.08, Math.max(2.5, p.s * 0.035), H * 0.08);
+    ctx.fillRect(-W * 0.38 + D * 0.55, -H * 0.08 - D * 0.28, Math.max(2.5, p.s * 0.035), H * 0.08);
+    ctx.fillRect(W * 0.22 + D * 0.55, -H * 0.08 - D * 0.28, Math.max(2.5, p.s * 0.035), H * 0.08);
+    ctx.fillStyle = '#efe8d8';
+    ctx.fillRect(W * 0.02, -H * 0.95, W * 0.4, H * 0.87);
+    ctx.fillStyle = '#163e44';
+    ctx.fillRect(W * 0.1, -H * 0.82, W * 0.12, H * 0.38);
+    ctx.fillRect(W * 0.26, -H * 0.82, W * 0.12, H * 0.38);
+    ctx.fillStyle = '#0f3d38';
+    ctx.beginPath();
+    ctx.moveTo(-W * 0.52, -H * 0.92); ctx.lineTo(W * 0.5, -H * 0.92);
+    ctx.lineTo(W * 0.5 + D * 0.7, -H * 0.92 - D * 0.42); ctx.lineTo(-W * 0.52 + D * 0.7, -H * 0.92 - D * 0.42);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#c9a24a';
+    ctx.fillRect(-W * 0.5, -H * 0.92, W * 1.0, Math.max(2, H * 0.08));
+    post = [[-W * 0.4, 0], [-W * 0.08, 0], [W * 0.18, 0]];
+    ctx.strokeStyle = '#2a2418'; ctx.lineWidth = Math.max(2, p.s * 0.028); ctx.lineCap = 'round';
+    for (i = 0; i < post.length; i++) {
+      ctx.beginPath(); ctx.moveTo(post[i][0], post[i][1]); ctx.lineTo(post[i][0], -H * 0.55); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(-W * 0.42, -H * 0.55); ctx.lineTo(W * 0.2, -H * 0.55); ctx.stroke();
+    if (finaleV >= LIGHT_ON) {
+      ctx.fillStyle = '#f0e6a0';
+      ctx.beginPath(); ctx.arc(-W * 0.25, -H * 0.55, p.s * 0.032, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(-W * 0.02, -H * 0.55, p.s * 0.032, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawHmark(R) {
+    var hw = R * 0.18, hh = R * 0.42, t = R * 0.11;
+    ctx.beginPath();
+    ctx.moveTo(-hw - t, -hh); ctx.lineTo(-hw + t * 0.2, -hh);
+    ctx.lineTo(-hw + t * 0.2, -t * 0.55); ctx.lineTo(hw - t * 0.2, -t * 0.55);
+    ctx.lineTo(hw - t * 0.2, -hh); ctx.lineTo(hw + t, -hh);
+    ctx.lineTo(hw + t, hh); ctx.lineTo(hw - t * 0.2, hh);
+    ctx.lineTo(hw - t * 0.2, t * 0.55); ctx.lineTo(-hw + t * 0.2, t * 0.55);
+    ctx.lineTo(-hw + t * 0.2, hh); ctx.lineTo(-hw - t, hh);
+    ctx.closePath();
+  }
+
+  function drawVertiport(v, tnow, frozen) {
+    if (v <= 0.001) return;
+    var p = pad, R = p.s, k, a, ang, lx, ly, glow, pulse, lit, rx, ry;
+    var aPad = frozen ? 1 : settle(v, VP[0].t0, VP[0].t1);
+    var aMark = frozen ? 1 : settle(v, VP[1].t0, VP[1].t1);
+    var aLight = frozen ? 1 : settle(v, VP[2].t0, VP[2].t1);
+    var aSock = frozen ? 1 : settle(v, VP[3].t0, VP[3].t1);
+    var aCan = frozen ? 1 : settle(v, VP[4].t0, VP[4].t1);
+    rx = R; ry = R * 0.36;
+
+    if (aPad > 0) {
+      ctx.save(); ctx.globalAlpha = aPad;
+      ctx.fillStyle = 'rgba(22, 28, 18, 0.35)';
+      ellipsePath(p.x, p.y + ry * 0.55, rx * 1.08, ry * 1.15); ctx.fill();
+      ctx.fillStyle = '#6e685c';
+      ellipsePath(p.x, p.y + ry * 0.28, rx * 1.02, ry * 1.02); ctx.fill();
+      var grd = ctx.createRadialGradient(p.x - rx * 0.2, p.y - ry * 0.4, R * 0.1, p.x, p.y, R);
+      grd.addColorStop(0, '#d4cfc4'); grd.addColorStop(0.7, '#b7b0a2'); grd.addColorStop(1, '#9a9488');
+      ctx.fillStyle = grd;
+      ellipsePath(p.x, p.y, rx, ry); ctx.fill();
+      ctx.strokeStyle = '#8a8478'; ctx.lineWidth = Math.max(1.5, R * 0.025);
+      ellipsePath(p.x, p.y, rx, ry); ctx.stroke();
+      ctx.restore();
+    }
+    if (aMark > 0) {
+      ctx.save(); ctx.globalAlpha = aMark;
+      ctx.strokeStyle = 'rgba(247, 243, 234, 0.92)';
+      ctx.lineWidth = Math.max(1.6, R * 0.032); ctx.setLineDash([R * 0.14, R * 0.1]);
+      ellipsePath(p.x, p.y, rx * 0.96, ry * 0.96); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = '#e6c84a'; ctx.lineWidth = Math.max(2.2, R * 0.045);
+      ellipsePath(p.x, p.y, rx * 0.7, ry * 0.7); ctx.stroke();
+      ctx.save(); ctx.translate(p.x, p.y); ctx.scale(1, 0.36);
+      ctx.fillStyle = '#f7f3ea'; drawHmark(R * 0.7); ctx.fill();
+      ctx.restore(); ctx.restore();
+    }
+    if (aCan > 0) drawCanopy(p, aCan);
+    if (aSock > 0) drawWindsock(p.x - R * 0.92, p.y + ry * 1.05, R * 0.4, aSock, tnow, frozen);
+    if (aLight > 0) {
+      lit = frozen || v >= LIGHT_ON;
+      pulse = frozen ? 1 : (0.55 + 0.45 * Math.sin(tnow * 0.0058));
+      for (k = 0; k < 12; k++) {
+        ang = (k / 12) * TAU - Math.PI / 2;
+        lx = p.x + Math.cos(ang) * rx * 0.86;
+        ly = p.y + Math.sin(ang) * ry * 0.86;
+        a = aLight;
+        ctx.save(); ctx.globalAlpha = a; ctx.translate(lx, ly);
+        ctx.fillStyle = '#2c2a26';
+        ctx.beginPath(); ctx.moveTo(-1.2, 0); ctx.lineTo(1.2, 0); ctx.lineTo(0.6, -R * 0.08); ctx.lineTo(-0.6, -R * 0.08);
+        ctx.closePath(); ctx.fill();
+        if (lit) {
+          glow = (k % 2 === 0 ? pulse : 1 - pulse * 0.35);
+          ctx.fillStyle = 'rgba(255, 230, 130, ' + (0.35 * glow) + ')';
+          ctx.beginPath(); ctx.arc(0, -R * 0.1, R * 0.11 * glow, 0, TAU); ctx.fill();
+          ctx.fillStyle = k % 3 === 0 ? '#9dffc0' : '#f6efb0';
+          ctx.beginPath(); ctx.arc(0, -R * 0.1, Math.max(2.2, R * 0.032), 0, TAU); ctx.fill();
+        } else {
+          ctx.fillStyle = '#4a4640';
+          ctx.beginPath(); ctx.arc(0, -R * 0.1, Math.max(2, R * 0.03), 0, TAU); ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  function drawEvtol(x, y, s, rot, alpha) {
+    var arm = s * 0.42, disc = s * 0.16, i, ox, oy, pos;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+    ctx.fillStyle = 'rgba(12, 20, 18, 0.28)';
+    ellipsePath(0, s * 0.12, s * 0.55, s * 0.16); ctx.fill();
+    pos = [[-arm, -arm * 0.35], [arm, -arm * 0.35], [-arm * 0.85, arm * 0.4], [arm * 0.85, arm * 0.4]];
+    ctx.strokeStyle = '#1a2a30'; ctx.lineWidth = Math.max(1.4, s * 0.045); ctx.lineCap = 'round';
+    for (i = 0; i < 4; i++) {
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(pos[i][0], pos[i][1]); ctx.stroke();
+    }
+    ctx.fillStyle = '#1a2e38';
+    for (i = 0; i < 4; i++) {
+      ox = pos[i][0]; oy = pos[i][1];
+      ctx.beginPath(); ctx.ellipse(ox, oy, disc, disc * 0.28, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#2c4a52'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(ox, oy, disc * 0.72, disc * 0.18, 0, 0, TAU); ctx.stroke();
+    }
+    ctx.fillStyle = '#14232c';
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.36, s * 0.13, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s * 0.22, 0); ctx.lineTo(s * 0.48, -s * 0.04); ctx.lineTo(s * 0.5, s * 0.05); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#c9a24a';
+    ctx.fillRect(-s * 0.18, -s * 0.035, s * 0.36, Math.max(1.2, s * 0.03));
+    ctx.fillStyle = '#1a2e38';
+    ctx.beginPath(); ctx.moveTo(-s * 0.02, -s * 0.12); ctx.lineTo(s * 0.04, -s * 0.28); ctx.lineTo(s * 0.1, -s * 0.12); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function evtolPose(v, frozen, o) {
+    var p = pad, u, e;
+    if (frozen || v >= EV_B) {
+      o.x = p.x; o.y = p.y - p.s * 0.02; o.s = p.s * 0.38; o.rot = 0; o.a = 1; return;
+    }
+    if (v < EV_A) { o.a = 0; return; }
+    u = clamp((v - EV_A) / (EV_B - EV_A), 0, 1);
+    e = 1 - Math.pow(1 - u, 2.2);
+    o.x = lerp(p.x + w * 0.28, p.x, e);
+    o.y = lerp(yH - h * 0.08, p.y - p.s * 0.04, e);
+    o.s = lerp(p.s * 0.18, p.s * 0.38, e);
+    o.rot = lerp(-0.28, 0, e);
+    o.a = smooth(0, 0.12, u);
+  }
+
+  function drawFinaleCraft(v, tnow, frozen) {
+    var o = { x: 0, y: 0, s: 10, rot: 0, a: 0 }, puff, i, an;
+    evtolPose(v, frozen, o);
+    if (o.a <= 0.01) return;
+    if (!frozen && v > EV_B - 0.08 && v < EV_B + 0.08) {
+      puff = 1 - Math.abs((v - EV_B) / 0.08);
+      for (i = 0; i < 7; i++) {
+        an = TAU * i / 7;
+        ctx.globalAlpha = 0.28 * puff;
+        ctx.fillStyle = '#d9c9a6';
+        ctx.beginPath();
+        ctx.arc(pad.x + Math.cos(an) * pad.s * 0.35 * (0.4 + 0.8 * (1 - puff)),
+          pad.y + Math.sin(an) * pad.s * 0.14 * (0.4 + 0.8 * (1 - puff)),
+          pad.s * 0.04 * puff, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    drawEvtol(o.x, o.y, o.s, o.rot, o.a);
+  }
+
+  function delivPath(i, u, o) {
+    var side = (i % 2 === 0) ? 1 : -1;
+    var P0x = pad.x - side * w * 0.42, P0y = -0.18 * h;
+    var P1x = pad.x, P1y = pad.y - pad.s * 0.15;
+    var CAx = pad.x - side * w * 0.12, CAy = (P0y + P1y) * 0.45;
+    var tau;
+    if (u <= DEL_IMP) {
+      tau = Math.pow(clamp(u / DEL_IMP, 0, 1), 1.35);
+      qbez(P0x, P0y, CAx, CAy, P1x, P1y, tau, o);
+    } else {
+      tau = clamp((u - DEL_IMP) / (1 - DEL_IMP), 0, 1);
+      tau = 1 - Math.pow(1 - tau, 1.65);
+      qbez(P1x, P1y, P1x + side * w * 0.08, P1y - h * 0.2, pad.x + side * w * 0.62, -0.22 * h, tau, o);
+    }
+  }
+
+  function drawCargo(kind, x, y, s, rot, alpha) {
+    bctx.save(); bctx.translate(x, y); bctx.rotate(rot); bctx.globalAlpha = alpha;
+    if (kind === 'pad') {
+      bctx.fillStyle = '#c5c0b4';
+      bctx.beginPath(); bctx.ellipse(0, 0, s * 0.55, s * 0.2, 0, 0, TAU); bctx.fill();
+    } else if (kind === 'mark') {
+      bctx.strokeStyle = '#e6c84a'; bctx.lineWidth = Math.max(2, s * 0.06);
+      bctx.beginPath(); bctx.ellipse(0, 0, s * 0.4, s * 0.16, 0, 0, TAU); bctx.stroke();
+      bctx.fillStyle = '#f7f3ea'; bctx.fillRect(-s * 0.12, -s * 0.08, s * 0.08, s * 0.16);
+      bctx.fillRect(s * 0.04, -s * 0.08, s * 0.08, s * 0.16);
+      bctx.fillRect(-s * 0.12, -s * 0.03, s * 0.24, s * 0.06);
+    } else if (kind === 'lights') {
+      var i;
+      for (i = 0; i < 5; i++) {
+        bctx.fillStyle = '#4a4640';
+        bctx.beginPath(); bctx.arc((i - 2) * s * 0.16, 0, s * 0.07, 0, TAU); bctx.fill();
+      }
+    } else if (kind === 'sock') {
+      bctx.strokeStyle = '#2a2418'; bctx.lineWidth = 2;
+      bctx.beginPath(); bctx.moveTo(0, s * 0.25); bctx.lineTo(0, -s * 0.25); bctx.stroke();
+      bctx.fillStyle = '#d4782a';
+      bctx.beginPath(); bctx.moveTo(0, -s * 0.25); bctx.lineTo(s * 0.4, -s * 0.12); bctx.lineTo(s * 0.4, s * 0.02); bctx.lineTo(0, -s * 0.08);
+      bctx.closePath(); bctx.fill();
+    } else if (kind === 'canopy') {
+      bctx.fillStyle = '#efe8d8'; bctx.fillRect(-s * 0.28, -s * 0.05, s * 0.56, s * 0.28);
+      bctx.fillStyle = '#0f3d38';
+      bctx.beginPath(); bctx.moveTo(-s * 0.34, -s * 0.05); bctx.lineTo(0, -s * 0.32); bctx.lineTo(s * 0.34, -s * 0.05);
+      bctx.closePath(); bctx.fill();
+    }
+    bctx.restore();
+  }
+
+  function drawDeliveries(v, unit) {
+    if (!bctx || !spriteReady || v <= 0) return false;
+    var i, u, S, mirror, any = false, drop, kind;
+    for (i = 0; i < VP.length; i++) {
+      u = (v - VP[i].t0) / (VP[i].t1 - VP[i].t0);
+      if (u <= 0 || u >= 1) continue;
+      kind = VP[i].id;
+      delivPath(i, u, pp);
+      S = unit * 0.24;
+      mirror = (i % 2 === 0);
+      drawSprite(pp.x, pp.y, pp.a, S, mirror, 1);
+      if (u < DEL_IMP + 0.04) {
+        drop = pp.a + Math.PI * 0.8;
+        drawCargo(kind, pp.x + Math.cos(drop) * S * 0.32, pp.y + Math.sin(drop) * S * 0.32, S * 0.7, u * 6, 1);
+      }
+      any = true;
+    }
+    return any;
+  }
+
+  function updateCaption() {
+    var top, ft, foot, show;
+    if (!capEl) return;
+    show = reduce ? (finaleV > 0.15 ? 1 : 0) : smooth(0.78, 0.92, finaleV);
+    capEl.style.opacity = String(show);
+    if (show > 0.02 && pad.s) {
+      capEl.style.position = 'fixed';
+      capEl.style.left = '0';
+      capEl.style.right = '0';
+      capEl.style.bottom = 'auto';
+      top = pad.y + pad.s * 0.52 + 22;
+      foot = document.querySelector('footer');
+      if (foot) {
+        ft = foot.getBoundingClientRect().top;
+        if (ft < h) top = Math.min(top, ft - 34);
+      }
+      capEl.style.top = Math.max(12, top) + 'px';
+    } else {
+      capEl.style.position = '';
+      capEl.style.top = '';
+    }
   }
 
   /* ---------- frame ---------- */
@@ -626,17 +982,20 @@
   }
   function drawWorld(pw, mode, dt, intens) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    setPad();
     drawSky(pw);
     drawLandscape(pw);
     drawRoad(mode, pw);
     drawForest(pw, false);
     drawGrass(pw);
+    if (finaleV > 0) drawVertiport(finaleV, now, reduce);
     drawForest(pw, true);
-    if (mode === 2) drawRain(pw, dt, intens);
+    if (finaleV > 0) drawFinaleCraft(finaleV, now, reduce);
+    if (mode === 2) drawRain(pw, dt, intens * (1 - smooth(0.05, 0.25, finaleV)));
   }
 
   function draw(dt) {
-    var sy = scrollSmooth, k, tilt, unit = Math.min(w * 0.9, h * 0.55), intens = 0, uF = 0;
+    var sy = scrollSmooth, k, tilt, unit = Math.min(w * 0.9, h * 0.55), intens = 0;
     tilt = smooth(0, 1, clamp(sy / (0.75 * h), 0, 1));
     yH = lerp(yH0, yH1, tilt);
     setSlot();
@@ -648,10 +1007,10 @@
       if (b > intens) intens = b;
     }
     computeTargets();
+    finaleV = finaleProgress(sy);
     var pw = worldProgress();
     drawWorld(pw, 2, dt, intens * 0.85);
-    uF = clamp((h * 0.85 - (destTop - sy)) / (h * 0.8), 0, 1.2);
-    drawBirds(unit, uF);
+    drawBirds(unit, 0);
   }
 
   function scrollProgress() {
@@ -659,15 +1018,26 @@
     return clamp((window.pageYOffset || 0) / max, 0, 1);
   }
   function drawReduced() {
-    var p = scrollProgress(), i;
-    yH = yH0; setSlot(); geo(yH, Y, CX, HW);
-    for (i = 0; i < tileG.length; i++) { tileG[i] = 0; tileE[i] = 0; }
-    drawWorld(0, 1, 16, 0);
-    if (p > 0.001) {
+    var p = scrollProgress(), i, sy = window.pageYOffset || 0, saveV;
+    finaleV = finaleProgress(sy);
+    yH = finaleV > 0.15 ? yH1 : yH0;
+    setSlot(); geo(yH, Y, CX, HW);
+    if (finaleV > 0.15) {
       for (i = 0; i < tileG.length; i++) { tileG[i] = 1; tileE[i] = 1; }
-      ctx.save(); ctx.globalAlpha = smooth(0, 1, p);
-      drawWorld(1, 0, 16, 0);
-      ctx.restore();
+      for (i = 0; i < K; i++) U[i] = 1;
+      saveV = finaleV; finaleV = 1;
+      drawWorld(1, 2, 16, 0);
+      finaleV = saveV;
+    } else {
+      finaleV = 0;
+      for (i = 0; i < tileG.length; i++) { tileG[i] = 0; tileE[i] = 0; }
+      drawWorld(0, 1, 16, 0);
+      if (p > 0.001) {
+        for (i = 0; i < tileG.length; i++) { tileG[i] = 1; tileE[i] = 1; }
+        ctx.save(); ctx.globalAlpha = smooth(0, 1, p);
+        drawWorld(1, 0, 16, 0);
+        ctx.restore();
+      }
     }
   }
 
@@ -678,11 +1048,17 @@
     var r = sec.getBoundingClientRect();
     var start = h * 0.92, end = h * 0.42;
     quoteEl.style.opacity = String(easeOut(clamp((start - r.top) / Math.max(1, start - end), 0, 1)));
+    updateCaption();
   }
 
   function isActive() {
-    var k;
+    var k, r;
     for (k = 0; k < K; k++) if (U[k] > -0.02 && U[k] < 1.0) return true;
+    if (finaleV > 0.02 && finaleV < 0.98) return true;
+    if (finaleV >= LIGHT_ON) {
+      r = destTop - scrollSmooth;
+      if (r < h && r + destH > 0) return true;
+    }
     return false;
   }
 
