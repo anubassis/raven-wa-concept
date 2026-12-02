@@ -21,7 +21,6 @@ This site is marked noindex, nofollow, and robots.txt disallows all crawlers.
 - Public email: a RAVEN-WA address at @raven-wa.org, once the domain is set up.
   The interest form currently opens the visitor's email app and sends to a
   temporary inbox, because there is no form backend on this free host.
-- Krystel's surname (shown as first name only).
 - Treasurer, Airport director and EMS director seats show "Being recruited".
 - og:image should use the live site URL.
 
